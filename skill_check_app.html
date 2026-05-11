@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>エンジニアスキルチェック</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Meiryo UI','Hiragino Sans',sans-serif;background:#f5f6fa;color:#1a1a2e;font-size:14px;line-height:1.6}
+.header{background:#1F3864;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:12px}
+.header h1{font-size:16px;font-weight:600}
+.header .sub{font-size:12px;opacity:.7;margin-top:1px}
+.container{max-width:860px;margin:0 auto;padding:16px}
+.tab-bar{display:flex;gap:2px;background:#fff;border-radius:10px;padding:4px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tab{flex:1;padding:8px 4px;text-align:center;font-size:13px;cursor:pointer;border-radius:7px;color:#666;border:none;background:none;font-family:inherit;transition:all .15s}
+.tab.on{background:#1F3864;color:#fff;font-weight:500}
+.pane{display:none}.pane.on{display:block}
+.card{background:#fff;border-radius:10px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.card-title{font-size:12px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+label{font-size:12px;color:#666;display:block;margin-bottom:3px;margin-top:10px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid #dde2f0;border-radius:7px;font-size:13px;font-family:inherit;background:#fff;color:#1a1a2e;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,100,.1)}
+textarea{resize:vertical;min-height:56px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chip-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{padding:5px 12px;border-radius:20px;border:1px solid #dde2f0;cursor:pointer;font-size:12px;background:#f5f6fa;color:#555;transition:all .15s;user-select:none}
+.chip.on{background:#1F3864;color:#fff;border-color:#1F3864}
+.blank-row{display:grid;grid-template-columns:140px 130px 1fr;gap:8px;align-items:center;margin-bottom:6px;font-size:12px}
+.blank-alert{padding:4px 8px;background:#fff3cd;border-radius:5px;color:#856404;font-size:11px;border-left:2px solid #ffc107}
+.btn-primary{padding:9px 20px;background:#1F3864;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;font-family:inherit}
+.btn-secondary{padding:9px 20px;background:#fff;color:#555;border:1px solid #dde2f0;border-radius:8px;cursor:pointer;font-size:13px;font-family:inherit}
+.btn-primary:hover{background:#2F5496}
+.sys-section{margin-bottom:16px}
+.sys-header{background:linear-gradient(135deg,#1F3864,#2F5496);color:#fff;padding:10px 14px;border-radius:8px 8px 0 0;font-size:13px;font-weight:600}
+.q-list{border:1px solid #e0e6f0;border-top:none;border-radius:0 0 8px 8px;overflow:hidden}
+.q-block{padding:14px;border-bottom:1px solid #e8edf5}
+.q-block:last-child{border-bottom:none}
+.q-block:nth-child(even){background:#fafbff}
+.q-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#1F3864;color:#fff;border-radius:50%;font-size:11px;font-weight:600;margin-right:6px;flex-shrink:0}
+.q-theme{font-size:11px;color:#888;font-weight:600;margin-bottom:4px;display:flex;align-items:center}
+.q-text{font-size:13px;font-weight:500;color:#1a1a2e;margin-bottom:8px;line-height:1.55}
+.q-ng{font-size:11px;color:#842029;background:#f8d7da;padding:5px 8px;border-radius:4px;margin-bottom:5px;border-left:2px solid #dc3545}
+.q-ng::before{content:'NG例：';font-weight:600}
+.q-drill{font-size:11px;color:#0f5132;background:#d1e7dd;padding:5px 8px;border-radius:4px;border-left:2px solid #198754}
+.q-drill::before{content:'深掘り：';font-weight:600}
+.judge-row{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.jbtn{padding:4px 12px;border-radius:20px;border:1px solid #dde2f0;cursor:pointer;font-size:12px;background:#fff;color:#555;font-family:inherit;transition:all .15s}
+.jbtn:hover{border-color:#1F3864;color:#1F3864}
+.jbtn.ok.sel{background:#d1e7dd;color:#0f5132;border-color:#198754}
+.jbtn.check.sel{background:#fff3cd;color:#856404;border-color:#ffc107}
+.jbtn.ng.sel{background:#f8d7da;color:#842029;border-color:#dc3545}
+.memo-in{margin-top:7px;padding:6px 9px;border:1px solid #dde2f0;border-radius:6px;font-size:12px;width:100%;font-family:inherit;color:#1a1a2e;background:#fafbff}
+.proc-row{background:#fff;border:1px solid #e0e6f0;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.proc-head{display:grid;grid-template-columns:140px 170px 1fr;gap:0;align-items:center}
+.proc-name{padding:12px 14px;font-size:13px;font-weight:600;background:#f0f4fa;border-right:1px solid #e0e6f0}
+.proc-sub{font-size:11px;color:#888;margin-top:2px;font-weight:400}
+.proc-sel{padding:10px 12px;border-right:1px solid #e0e6f0}
+.proc-q1{padding:10px 12px;font-size:12px;color:#444;line-height:1.5}
+.proc-drill{display:none;border-top:1px solid #e0e6f0;padding:12px 14px;background:#f8f9ff}
+.proc-drill.show{display:block}
+.drill-l2{margin-bottom:8px;padding:8px 10px;background:#e8f4fd;border-radius:6px;border-left:3px solid #0d6efd;font-size:12px;line-height:1.6}
+.drill-l3{padding:8px 10px;background:#fff3cd;border-radius:6px;border-left:3px solid #ffc107;font-size:12px;line-height:1.6}
+.layer-lbl{font-size:10px;font-weight:700;color:#888;text-transform:uppercase;margin-bottom:3px;letter-spacing:.04em}
+.con-row{display:flex;justify-content:space-between;align-items:start;padding:10px 12px;border-radius:7px;margin-bottom:6px;gap:10px}
+.con-danger{background:#f8d7da;border:1px solid #f5c2c7}
+.con-warn{background:#fff3cd;border:1px solid #ffe69c}
+.con-ok{background:#d1e7dd;border:1px solid #badbcc}
+.con-body{flex:1}
+.con-title{font-size:13px;font-weight:600}
+.con-desc{font-size:12px;color:#555;margin-top:2px}
+.con-q{font-size:12px;margin-top:5px;padding:4px 8px;background:rgba(255,255,255,.7);border-radius:4px;border-left:2px solid rgba(0,0,0,.15)}
+.con-badge{font-size:11px;padding:3px 10px;border-radius:20px;white-space:nowrap;font-weight:600}
+.badge-d{background:#dc3545;color:#fff}
+.badge-w{background:#ffc107;color:#664d03}
+.badge-o{background:#198754;color:#fff}
+.sum-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sum-card{background:#fff;border-radius:8px;padding:12px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sum-num{font-size:24px;font-weight:700}
+.sum-lab{font-size:11px;color:#888;margin-top:2px}
+.empty-state{text-align:center;padding:40px 20px;color:#aaa;font-size:13px}
+.progress-wrap{margin-top:8px}
+.progress-bar{height:3px;background:#e0e6f0;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:#1F3864;width:0;transition:width .4s}
+.status-txt{font-size:12px;color:#888;margin-top:5px}
+select option{font-family:inherit}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>エンジニアスキルチェック</h1>
+    <div class="sub">アサイン担当者向けヒアリングガイド</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tab-bar">
+    <button class="tab on" onclick="sw('input')">基本情報</button>
+    <button class="tab" onclick="sw('questions')">ヒアリング質問</button>
+    <button class="tab" onclick="sw('process')">工程×役割</button>
+    <button class="tab" onclick="sw('consistency')">整合性チェック</button>
+  </div>
+
+  <!-- 基本情報 -->
+  <div id="pane-input" class="pane on">
+    <div class="card">
+      <div class="card-title">エンジニア基本情報</div>
+      <div class="row3">
+        <div><label>エンジニア名</label><input type="text" id="eng-name" placeholder="山田 太郎"></div>
+        <div><label>経験年数</label><select id="eng-exp">
+          <option value="">選択</option>
+          <option>1年未満</option><option>1〜2年</option><option>3〜5年</option>
+          <option>5〜8年</option><option>8〜10年</option><option>10年以上</option>
+        </select></div>
+        <div><label>ポジション</label><select id="eng-pos">
+          <option value="">選択</option>
+          <option>PG</option><option>SE</option><option>リーダー/PL</option>
+          <option>PM</option><option>PMO</option><option>アーキテクト</option>
+          <option>コンサル</option><option>その他</option>
+        </select></div>
+      </div>
+      <div class="row2" style="margin-top:0">
+        <div><label>チーム規模</label><select id="eng-team">
+          <option value="">選択</option>
+          <option>1〜3名</option><option>4〜10名</option><option>11〜30名</option><option>30名以上</option><option>不明</option>
+        </select></div>
+        <div><label>担当工程の幅</label><select id="eng-scope">
+          <option value="">選択</option>
+          <option>全工程</option><option>上流のみ（要件〜基本設計）</option>
+          <option>中流（詳細設計〜実装）</option><option>下流（テスト〜運用）</option>
+          <option>実装のみ</option><option>運用保守のみ</option><option>不明</option>
+        </select></div>
+      </div>
+      <div style="margin-top:10px">
+        <label>システム種別（複数選択可）</label>
+        <div class="chip-wrap" id="chips-sys"></div>
+      </div>
+      <div style="margin-top:10px">
+        <label>主要技術・言語（複数選択可）</label>
+        <div class="chip-wrap" id="chips-tech"></div>
+      </div>
+      <div style="margin-top:10px">
+        <label>スキルシート所見メモ（気になった点・空白・矛盾）</label>
+        <textarea id="eng-note" placeholder="スキルシートを見て気になった点を自由に記入"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">スキルシート空白チェック <span style="font-size:11px;color:#aaa;font-weight:400">— × を選んだ項目は自動でヒアリング確認ポイントが表示されます</span></div>
+      <div id="blank-checks"></div>
+    </div>
+
+    <div style="display:flex;gap:8px">
+      <button class="btn-primary" onclick="sw('questions');renderQ();renderCon()">ヒアリング質問へ →</button>
+      <button class="btn-secondary" onclick="clearAll()">クリア</button>
+    </div>
+  </div>
+
+  <!-- ヒアリング質問 -->
+  <div id="pane-questions" class="pane">
+    <div id="q-area"><div class="empty-state">「基本情報」タブでシステム種別を選択すると、ここにヒアリング質問が表示されます</div></div>
+  </div>
+
+  <!-- 工程×役割 -->
+  <div id="pane-process" class="pane">
+    <div class="card">
+      <div class="card-title">各工程の担当度 — 「主担当」を選ぶと深掘り質問が展開されます</div>
+      <div id="proc-area"></div>
+    </div>
+  </div>
+
+  <!-- 整合性チェック -->
+  <div id="pane-consistency" class="pane">
+    <div id="con-area"><div class="empty-state">「基本情報」タブで情報を入力すると、ここに整合性チェック結果が表示されます</div></div>
+  </div>
+</div>
+
+<script>
+const SYS=['業務系','Web系','基幹システム','組込み/IoT','社内システム','EC/BtoC','SaaS','モバイル','ゲーム','その他'];
+const TECH=['Java','Python','PHP','JavaScript/TS','C#','Go','Ruby','Kotlin','Swift','SQL','VBA','AWS','Azure','GCP','Docker/K8s','その他'];
+
+const BLANK=[
+  {k:'db',  l:'DB・データストア',    a:'DBを使わない開発？ローカルのみ？フロント専任？→「DBはどう使っていましたか？」'},
+  {k:'test',l:'テスト工程',          a:'テストは別チーム担当？テスト経験なし？→「テストはどなたが担当していましたか？」'},
+  {k:'design',l:'設計成果物',        a:'設計書を読む立場だった？実際はPG相当の可能性→「設計書は自分で書きましたか？」'},
+  {k:'infra',l:'インフラ・クラウド', a:'オンプレ専門？インフラは別部門？→「本番環境はどこで動いていましたか？」'},
+  {k:'team', l:'チーム・役割明記',   a:'チームの成果を個人として記載の可能性→「チームは何名でしたか？あなたの担当は？」'},
+  {k:'release',l:'リリース・本番稼働',a:'開発途中終了？PoCのみ？→「このシステムは本番稼働しましたか？」'},
+  {k:'ver',  l:'バージョン・年代',   a:'古い技術で止まっている可能性→「この案件はいつ頃ですか？」'},
+  {k:'comms',l:'顧客折衝・対外接点', a:'内部実装専任？多重SESで接点なし？→「顧客と直接話す機会はありましたか？」'},
+];
+
+const QD={
+  '業務系':[
+    {t:'業務フロー把握',n:1,
+     q:'担当したシステムの業務フローを説明してください。どの部門が何の目的で使うシステムでしたか？',
+     ng:'「画面を作っただけ」「業務の流れは知らない」→システムを表面的にしか理解していない可能性',
+     d:'「誰が入力して、誰が承認して、何が起きるか」まで言えれば主担当。言えなければ実装専任の可能性'},
+    {t:'バッチ・定期処理',n:2,
+     q:'夜間バッチや定期処理はありましたか？何を処理していましたか？失敗したときはどう対処しましたか？',
+     ng:'「バッチを知らない」→業務系の定型処理設計経験なしの可能性',
+     d:'リカバリ（失敗時の再実行）設計を自分で担当したかで上位経験を判定'},
+    {t:'マスタ管理',n:3,
+     q:'商品マスタ・顧客マスタ等の設計や管理を担当しましたか？どんな種類のマスタがありましたか？',
+     ng:'「マスタという概念を知らない」→業務系の基礎知識が薄い可能性',
+     d:'マスタ変更が他テーブルにどう影響するか説明できるかで設計力を測れる'},
+    {t:'帳票・レポート出力',n:4,
+     q:'帳票（PDF出力・Excelレポート・印刷フォーマット等）を担当しましたか？',
+     ng:'「帳票を一切触っていない」→業務系の典型成果物経験なしの可能性',
+     d:'帳票レイアウトを顧客と確認しながら設計したかで要件折衝経験を測れる'},
+    {t:'データ移行',n:5,
+     q:'旧システムからのデータ移行を担当したことはありますか？どんな課題がありましたか？',
+     ng:'「移行を全く知らない」→新規構築のみで既存刷新の経験なしの可能性',
+     d:'移行リハーサル・手順書を自分で作ったかで主担当を判定'},
+    {t:'他システム連携',n:6,
+     q:'他のシステムや外部サービスとの連携はありましたか？どうやって連携しましたか？',
+     ng:'「連携を知らない」→単独システムのみの経験で統合設計経験なしの可能性',
+     d:'API・CSV・DB直結の違いと選定理由を言えるかで設計力を判定'},
+  ],
+  'Web系':[
+    {t:'フロント/バック分担',n:1,
+     q:'フロントエンドとバックエンド、どちらを主に担当しましたか？両方できますか？比率は？',
+     ng:'「どちらか即答できない」→役割が曖昧で実力範囲が不明',
+     d:'フルスタックと言う場合は比率を確認。実際の比重で得意領域を判定'},
+    {t:'API設計',n:2,
+     q:'フロントとバックのデータのやり取りをどう設計しましたか？REST・GraphQL等の方式は？',
+     ng:'「API設計をしたことがない」→設計は他の人がやっていた可能性',
+     d:'認証方式（JWT・セッション・OAuth等）まで担当したかで設計レベルを判定'},
+    {t:'DB設計の有無',n:3,
+     q:'DBのテーブル設計を自分でしましたか？どんなDBを使いましたか？',
+     ng:'「DBをまったく触っていない」→フロント専任またはCMSのみの可能性',
+     d:'インデックス設計・正規化の判断まで自分でしたかで設計力を測れる'},
+    {t:'認証・セキュリティ',n:4,
+     q:'ログイン・認証の仕組みをどう実装しましたか？セキュリティ対策は何をしましたか？',
+     ng:'「認証を実装したことがない」→既存の仕組みをそのまま使っただけの可能性',
+     d:'XSS・CSRF・SQLインジェクション対策を具体的に言えるかで意識の深さを判定'},
+    {t:'デプロイ・本番環境',n:5,
+     q:'本番環境へのデプロイを自分でやりましたか？どこで動いていましたか？',
+     ng:'「デプロイを一度もやったことがない」→開発環境のみで本番に触れていない可能性',
+     d:'ロールバック手順を準備していたかで責任範囲を測れる'},
+    {t:'パフォーマンス対策',n:6,
+     q:'アクセス集中やパフォーマンス問題に対処した経験はありますか？どんな対策をしましたか？',
+     ng:'「パフォーマンスを意識したことがない」→小規模・低トラフィックのみの経験の可能性',
+     d:'キャッシュ・CDN・DB最適化のどれを担当したかで対策の深さを測れる'},
+  ],
+  '基幹システム':[
+    {t:'刷新か新規か',n:1,
+     q:'担当したシステムは既存の刷新・移行でしたか、新規構築でしたか？背景を教えてください。',
+     ng:'「どちらか即答できない」→案件の背景を理解していない可能性',
+     d:'刷新案件の並行稼働・データ移行を担当したかで経験深度を判定'},
+    {t:'可用性・冗長化',n:2,
+     q:'このシステムの停止許容時間はどれくらいでしたか？冗長化はどうしましたか？',
+     ng:'「可用性を考えたことがない」→基幹レベルの設計経験がない可能性',
+     d:'DR設計まで担当したかで上位設計経験を判定'},
+    {t:'他システム連携（EAI）',n:3,
+     q:'複数の基幹システムをつなぐ連携設計を担当しましたか？どう連携しましたか？',
+     ng:'「システム間連携を知らない」→単一システムの担当のみで統合設計経験なしの可能性',
+     d:'メッセージキュー・EAI製品・ファイル連携の違いと選定理由を言えるかで設計力を判定'},
+    {t:'権限・ロール管理',n:4,
+     q:'ユーザー権限・アクセスコントロールの設計を担当しましたか？どんなルールでしたか？',
+     ng:'「権限設計をしたことがない」→業務ルールとシステムの接点を設計した経験がない可能性',
+     d:'部門×役職×機能の権限マトリクスを設計した経験があれば設計力あり'},
+    {t:'本番カットオーバー',n:5,
+     q:'本番への切り替え作業（カットオーバー）を担当・立ち会いましたか？どんな作業でしたか？',
+     ng:'「カットオーバーに全く関与していない」→開発フェーズのみで運用移管前に離脱した可能性',
+     d:'カットオーバーのリハーサルを自分で設計したかで責任範囲を測れる'},
+    {t:'性能設計・負荷試験',n:6,
+     q:'性能要件（TPS・レスポンス時間等）を設計し、負荷試験をしましたか？',
+     ng:'「性能要件を一度も意識したことがない」→基幹規模のトラフィック設計経験がない可能性',
+     d:'JMeter等で負荷試験を自分で設計・実施したかで技術的な深さを測れる'},
+  ],
+  'EC/BtoC':[
+    {t:'決済機能',n:1,
+     q:'決済機能を担当しましたか？どの決済サービスを使いましたか？（Stripe・PayPay等）',
+     ng:'「決済を全く知らない」→フロント表示のみの担当の可能性',
+     d:'決済エラー・二重課金対策まで担当したかで深さを判定'},
+    {t:'個人情報・セキュリティ',n:2,
+     q:'クレジットカード情報や個人情報の取り扱いにどう対応しましたか？',
+     ng:'「セキュリティを全く意識しなかった」→コンプライアンス要件を理解していない可能性',
+     d:'PCI DSSの適用範囲を把握しているかで判定'},
+    {t:'在庫・注文管理',n:3,
+     q:'在庫管理・注文ステータス管理の設計をしましたか？同時注文の競合はどう対処しましたか？',
+     ng:'「在庫管理に関わっていない」→商品表示側のみで業務ロジックに関与していない可能性',
+     d:'在庫競合（同時注文）の設計まで担当したかで業務設計力を測れる'},
+    {t:'負荷・スケール対策',n:4,
+     q:'セール・キャンペーン時のアクセス集中に対してどんな対策をしましたか？',
+     ng:'「負荷を全く考えていない」→小規模・低トラフィックのみの経験の可能性',
+     d:'キューイング・キャッシュ・スケールアウト設計まで担当したかで対策の深さを測れる'},
+  ],
+  'SaaS':[
+    {t:'マルチテナント設計',n:1,
+     q:'複数の顧客（テナント）が同じシステムを使えるようにどう設計しましたか？',
+     ng:'「マルチテナントを知らない」→シングルテナントのみの経験の可能性',
+     d:'テナント分離の設計と選定理由を言えるかで設計力を判定'},
+    {t:'プラン・課金管理',n:2,
+     q:'サブスクリプション・プラン管理・請求処理を担当しましたか？どう実装しましたか？',
+     ng:'「課金を知らない」→収益モデルに関わっていない可能性',
+     d:'日割り計算・解約時のデータ保持ポリシーまで設計したかで判定'},
+    {t:'SLA・可用性',n:3,
+     q:'99.9%等のSLAを意識した設計・運用をしましたか？どうやって達成しましたか？',
+     ng:'「SLAを考えたことがない」→可用性要件なしの開発のみの経験の可能性',
+     d:'監視・アラート・自動復旧の仕組みを設計したかで判定'},
+    {t:'機能フラグ・段階リリース',n:4,
+     q:'特定顧客向けに機能をON/OFFする仕組みを実装しましたか？',
+     ng:'「機能フラグを知らない」→全顧客に同時リリースする運用しか知らない可能性',
+     d:'フィーチャーフラグの設計・運用ルールまで担当したかで成熟度を判定'},
+  ],
+  'モバイル':[
+    {t:'iOS/Android/クロスプラット',n:1,
+     q:'iOSとAndroidのどちら（または両方）を担当しましたか？ネイティブですか？',
+     ng:'「どちらか即答できない」→実態が不明の可能性',
+     d:'React Native等の場合は「ネイティブとの差異で困ったこと」で実経験を確認'},
+    {t:'App Store申請',n:2,
+     q:'ストア申請を自分でやりましたか？審査でリジェクトされた経験は？',
+     ng:'「申請をしたことがない」→開発のみで公開まで担当していない可能性',
+     d:'リジェクト経験と対処を話せるかでストア対応の実経験を判定'},
+    {t:'オフライン対応',n:3,
+     q:'ネットワークが繋がらない状態での動作を考慮しましたか？どう実装しましたか？',
+     ng:'「オフラインを考えたことがない」→常時接続前提の開発のみの経験の可能性',
+     d:'ローカルキャッシュ・同期設計まで担当したかでモバイル固有設計力を測れる'},
+    {t:'端末・OSバージョン対応',n:4,
+     q:'サポートするOSバージョンをどう決めましたか？古い端末への対応はしましたか？',
+     ng:'「バージョン対応を考えていない」→対応範囲を誰かに決めてもらった可能性',
+     d:'非推奨APIへの対応方針を自分で判断できたかで意思決定力を測れる'},
+  ],
+  '社内システム':[
+    {t:'利用部門と要件引き出し',n:1,
+     q:'どの部門向けのシステムでしたか？要件をどうやって引き出しましたか？',
+     ng:'「利用部門を知らない」→エンドユーザーに接触せず作ったものを渡しただけの可能性',
+     d:'部門ごとの調整を担当したかで折衝力を測れる'},
+    {t:'既存ツールとの共存',n:2,
+     q:'ExcelやSlack等の既存ツールとの連携・置き換えを考慮しましたか？',
+     ng:'「既存ツールを全く意識しなかった」→現場の実態を把握せずに開発した可能性',
+     d:'ツール移行への抵抗をどうマネジメントしたかで変革推進力を測れる'},
+    {t:'運用・マニュアル整備',n:3,
+     q:'リリース後の運用を考慮しましたか？運用マニュアルを作りましたか？',
+     ng:'「運用を全く考えていなかった」→作って終わりの意識の可能性',
+     d:'非技術者が理解できるマニュアルを書けたかで丁寧さを判定'},
+    {t:'ユーザー教育・展開',n:4,
+     q:'システム導入時にユーザーへの説明・研修を担当しましたか？',
+     ng:'「教育を全くやったことがない」→導入後の定着まで責任を持ったことがない可能性',
+     d:'研修資料の作成・勉強会の実施まで担当したかで導入推進力を測れる'},
+  ],
+  '組込み/IoT':[
+    {t:'対象ハードウェア',n:1,
+     q:'どんなデバイス・ハードウェアを対象に開発しましたか？マイコン・FPGA・産業機器等？',
+     ng:'「ハードウェアを即答できない」→組込みとWebを混同している可能性',
+     d:'ベアメタルかRTOS使用かで設計の複雑さを確認'},
+    {t:'リアルタイム・割り込み処理',n:2,
+     q:'処理のタイミング制約はありましたか？割り込み処理を担当しましたか？',
+     ng:'「割り込みを知らない」→組込み固有の時間制約設計の経験なしの可能性',
+     d:'割り込みハンドラの設計まで担当したかで設計深度を判定'},
+    {t:'通信プロトコル',n:3,
+     q:'使用した通信方式（UART・SPI・CAN・Bluetooth等）は何ですか？なぜその方式を選びましたか？',
+     ng:'「通信方式を一つも知らない」→単体デバイスのみで通信設計経験がない可能性',
+     d:'複数プロトコルを使い分けた場合は選定理由を聞くと技術力を測れる'},
+  ],
+  'ゲーム':[
+    {t:'クライアント/サーバ分担',n:1,
+     q:'クライアント（描画・操作）とサーバ（ゲームロジック）のどちらを担当しましたか？',
+     ng:'「分担を把握していない」→担当範囲が不明確な可能性',
+     d:'クライアントとサーバの責務分担を自分で設計したかで上位経験を判定'},
+    {t:'リアルタイム通信',n:2,
+     q:'リアルタイム通信（WebSocket・UDP等）を実装しましたか？',
+     ng:'「リアルタイム通信を知らない」→ソロゲーム・非同期ゲームのみの経験の可能性',
+     d:'遅延・パケットロスへの対処設計まで担当したかで実力を判定'},
+  ],
+  'その他':[
+    {t:'システムの概要',n:1,
+     q:'どんなシステムを担当しましたか？目的・利用者・規模を教えてください。',
+     ng:'「よく分からない」「説明が難しい」→システム全体を把握していない可能性',
+     d:'自分の言葉でシステムを説明できるかで理解度を判定'},
+    {t:'技術選定の理由',n:2,
+     q:'使用している技術・言語をなぜ選びましたか？他の選択肢と比較しましたか？',
+     ng:'「上から言われたから」「既存があったから」だけ→技術的な判断力がない可能性',
+     d:'選定理由にトレードオフの視点があるかで設計力を測れる'},
+  ],
+};
+
+const PROCS=[
+  {n:'要件定義',s:'顧客から「何を作るか」を聞き出す',
+   q1:'この工程で何を担当しましたか？顧客と直接話しましたか？',
+   q2:'要件をどうやって引き出しましたか？「できること・できないこと」をどう顧客に説明しましたか？最終的に誰が承認しましたか？',
+   q3:'要件が変わったとき何をしましたか？当初の要件の抜け漏れを自分から指摘した経験は？スコープをどう絞りましたか？'},
+  {n:'基本設計',s:'「何を作るか」をシステム設計に落とす',
+   q1:'この基本設計書を自分で書きましたか？それとも読む立場でしたか？',
+   q2:'誰にレビューしてもらいましたか？何を指摘されましたか？DB設計で工夫した点は？',
+   q3:'複数の設計案を比較して選定しましたか？将来の拡張性をどう考慮しましたか？レビュアーになったことは？'},
+  {n:'詳細設計',s:'「どう作るか」まで細かく落とす',
+   q1:'詳細設計書を自分で作りましたか？どこまでの粒度で書きましたか？',
+   q2:'実装者からどんな質問が来ましたか？DB変更が伴う場合、どう対応しましたか？影響範囲をどう調べましたか？',
+   q3:'詳細設計で基本設計の抜け漏れを見つけたことは？実装者の質問に自分で答えられましたか？'},
+  {n:'実装',s:'実際にコードを書く',
+   q1:'担当した機能を具体的に3つ教えてください。コードレビューは受けましたか？',
+   q2:'設計書通りにいかなかった場面はありましたか？自分で調べて解決した技術的な問題は？',
+   q3:'設計の問題に気づいて自分から修正提案したことは？パフォーマンスや保守性の工夫は？他の人のコードをレビューしたことは？'},
+  {n:'テスト',s:'システムが正しく動くか確認する',
+   q1:'テストケースを自分で作りましたか？何種類のテストを担当しましたか？',
+   q2:'どんな観点でテストケースを考えましたか？バグが見つかったときの対応フローを担当しましたか？',
+   q3:'テスト設計で仕様の曖昧さに気づいたことは？品質基準を自分で決めましたか？テスト自動化を提案・実装したことは？'},
+  {n:'リリース',s:'本番環境に公開する',
+   q1:'リリース作業を自分で担当しましたか？本番環境に触れましたか？',
+   q2:'ロールバック手順は準備しましたか？リリース後の初期確認をどうやりましたか？',
+   q3:'リリース当日にトラブルが起きたことは？手順書を自分で作りましたか？ダウンタイム最小化の方式を設計しましたか？'},
+  {n:'運用・保守',s:'リリース後のシステムを維持・改善',
+   q1:'障害が起きたときどう対応しましたか？改善提案を自分からしたことはありますか？',
+   q2:'障害の原因をどうやって特定しましたか？再発防止策を自分で立案・実施しましたか？',
+   q3:'改善提案を自分から出したことは？障害対応の手順書を自分で整備しましたか？問い合わせ一次窓口を担当しましたか？'},
+  {n:'現状分析（コンサル）',s:'顧客の現状を調査・整理する',
+   q1:'どうやって現状を把握しましたか？ヒアリング・資料収集・観察等、何をしましたか？',
+   q2:'ヒアリング対象をどう選びましたか？結果をどんな形でまとめましたか？現場と経営層の認識にギャップはありましたか？',
+   q3:'想定外の課題が出てきた場面は？現場の抵抗にどう対処しましたか？顧客に納得してもらうためにどう説明しましたか？'},
+  {n:'提案・推進（コンサル）',s:'課題に対する解決策を提案・実行する',
+   q1:'どうやって課題を絞り込みましたか？提案資料を自分で作りましたか？',
+   q2:'複数の解決策を比較した場合、どんな基準で絞りましたか？効果をどう試算しましたか？反対意見にどう対応しましたか？',
+   q3:'提案が通らなかった経験は？関係者をどう巻き込みましたか？実行まで責任を持って関わりましたか？'},
+];
+
+let SEL_SYS=[],SEL_TECH=[],BLANK_VAL={},JUDGES={},MEMOS={},PROC_ROLES={};
+
+function init(){
+  const sw=document.getElementById('chips-sys');
+  SYS.forEach(s=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=s;
+    c.onclick=()=>{
+      const i=SEL_SYS.indexOf(s);
+      if(i>=0)SEL_SYS.splice(i,1);else SEL_SYS.push(s);
+      c.classList.toggle('on',SEL_SYS.includes(s));
+    };
+    sw.appendChild(c);
+  });
+  const tw=document.getElementById('chips-tech');
+  TECH.forEach(s=>{
+    const c=document.createElement('div');c.className='chip';c.textContent=s;
+    c.onclick=()=>{
+      const i=SEL_TECH.indexOf(s);
+      if(i>=0)SEL_TECH.splice(i,1);else SEL_TECH.push(s);
+      c.classList.toggle('on',SEL_TECH.includes(s));
+    };
+    tw.appendChild(c);
+  });
+  renderBlank();
+  renderProc();
+}
+
+function renderBlank(){
+  const el=document.getElementById('blank-checks');
+  el.innerHTML='';
+  BLANK.forEach(item=>{
+    const row=document.createElement('div');row.className='blank-row';
+    const lbl=document.createElement('span');lbl.textContent=item.l;lbl.style.color='#555';
+    const sel=document.createElement('select');
+    sel.style.cssText='font-size:12px;padding:4px 6px';
+    ['','○ あり','× なし','△ 一部あり'].forEach(o=>{
+      const op=document.createElement('option');op.value=o;op.textContent=o||'選択';sel.appendChild(op);
+    });
+    sel.value=BLANK_VAL[item.k]||'';
+    sel.onchange=()=>{BLANK_VAL[item.k]=sel.value;renderBlank();};
+    const msg=document.createElement('span');
+    if(sel.value==='× なし'){msg.className='blank-alert';msg.textContent=item.a;}
+    row.appendChild(lbl);row.appendChild(sel);row.appendChild(msg);
+    el.appendChild(row);
+  });
+}
+
+function renderQ(){
+  const el=document.getElementById('q-area');
+  if(!SEL_SYS.length){el.innerHTML='<div class="empty-state">「基本情報」タブでシステム種別を選択してください</div>';return;}
+  el.innerHTML='';
+  SEL_SYS.forEach(sys=>{
+    const qs=QD[sys];if(!qs)return;
+    const sec=document.createElement('div');sec.className='sys-section';
+    sec.innerHTML=`<div class="sys-header">${sys}</div><div class="q-list"></div>`;
+    const list=sec.querySelector('.q-list');
+    qs.forEach((q,i)=>{
+      const key=`${sys}_${i}`;
+      const qb=document.createElement('div');qb.className='q-block';
+      qb.innerHTML=`<div class="q-theme"><span class="q-num">${q.n}</span>${q.t}</div>
+        <div class="q-text">${q.q}</div>
+        <div class="q-ng">${q.ng}</div>
+        <div class="q-drill">${q.d}</div>`;
+      const jr=document.createElement('div');jr.className='judge-row';
+      [['✓ OK','ok'],['! 要確認','check'],['× NG','ng']].forEach(([txt,cls])=>{
+        const b=document.createElement('button');b.className=`jbtn ${cls}`;b.textContent=txt;
+        b.onclick=()=>{JUDGES[key]=cls;jr.querySelectorAll('.jbtn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');};
+        if(JUDGES[key]===cls)b.classList.add('sel');
+        jr.appendChild(b);
+      });
+      const mi=document.createElement('input');mi.className='memo-in';mi.placeholder='回答メモ（気になった点を記入）';mi.type='text';
+      mi.value=MEMOS[key]||'';mi.oninput=()=>MEMOS[key]=mi.value;
+      jr.appendChild(mi);
+      qb.appendChild(jr);list.appendChild(qb);
+    });
+    el.appendChild(sec);
+  });
+}
+
+function renderProc(){
+  const el=document.getElementById('proc-area');el.innerHTML='';
+  PROCS.forEach((p,i)=>{
+    const row=document.createElement('div');row.className='proc-row';
+    row.innerHTML=`<div class="proc-head">
+      <div class="proc-name">${p.n}<div class="proc-sub">${p.s}</div></div>
+      <div class="proc-sel">
+        <select style="font-size:12px;width:100%">
+          <option value="">担当度を選択</option>
+          <option>主担当（1人称）</option><option>補助・サポート</option>
+          <option>参加のみ</option><option>未経験・対象外</option>
+        </select>
+        <div class="interp" style="font-size:11px;color:#888;margin-top:4px"></div>
+      </div>
+      <div class="proc-q1">${p.q1}</div>
+    </div>
+    <div class="proc-drill">
+      <div class="drill-l2"><div class="layer-lbl">2階層 — 深掘り</div>${p.q2}</div>
+      <div class="drill-l3" style="margin-top:8px"><div class="layer-lbl">3階層 — さらに確認</div>${p.q3}</div>
+    </div>`;
+    const sel=row.querySelector('select');
+    const interp=row.querySelector('.interp');
+    const drill=row.querySelector('.proc-drill');
+    const INTERP={'主担当（1人称）':'→ 独力で主導した経験あり。2・3階層の質問で深掘りしてください',
+      '補助・サポート':'→ 「自分で考えた部分はどこか？」を確認してください',
+      '参加のみ':'→ 主体的な経験なしと判断してください',
+      '未経験・対象外':'→ この工程の経験なし'};
+    sel.value=PROC_ROLES[i]||'';
+    if(sel.value)interp.textContent=INTERP[sel.value]||'';
+    if(sel.value==='主担当（1人称）')drill.classList.add('show');
+    sel.onchange=()=>{
+      PROC_ROLES[i]=sel.value;
+      interp.textContent=INTERP[sel.value]||'';
+      drill.classList.toggle('show',sel.value==='主担当（1人称）');
+    };
+    el.appendChild(row);
+  });
+}
+
+function renderCon(){
+  const el=document.getElementById('con-area');el.innerHTML='';
+  const pos=document.getElementById('eng-pos').value;
+  const exp=document.getElementById('eng-exp').value;
+  const team=document.getElementById('eng-team').value;
+  const scope=document.getElementById('eng-scope').value;
+  const checks=[];
+  const add=(label,desc,level,q)=>checks.push({label,desc,level,q});
+
+  if(exp==='1〜2年'&&(pos==='SE'||pos==='リーダー/PL'||pos==='アーキテクト'))
+    add('年数×ポジション','1〜2年でSE・リーダー・アーキテクトは稀','danger','「SE・リーダー」の具体的な担当内容は？チームで何名の上に立ちましたか？設計を教えてもらいながらでしたか？');
+  else if(exp==='3〜5年'&&(pos==='アーキテクト'||pos==='PM'))
+    add('年数×ポジション','3〜5年でアーキテクト・PMは要確認','warn','担当したシステムの規模と、意思決定できた範囲を教えてください。');
+  else if(exp||pos)
+    add('年数×ポジション','年数とポジションの組み合わせは自然','ok','');
+
+  if(exp==='1〜2年'&&(scope==='全工程'||scope==='上流のみ（要件〜基本設計）'))
+    add('工程範囲×年数','1〜2年で全工程・上流のみは稀','danger','全工程の中で一番自信がある工程は？上流工程は1人でしたか？最初にアサインされた工程は何ですか？');
+  else if(exp||scope)
+    add('工程範囲×年数','工程範囲と年数の組み合わせは自然','ok','');
+
+  if(team==='1〜3名'&&(pos==='PM'||pos==='PMO'))
+    add('チーム規模×ポジション','1〜3名チームでPM・PMOは小規模案件','warn','このプロジェクトの予算規模・期間は？複数チームの統括はありましたか？');
+  else if(team==='30名以上'&&pos==='PG'&&scope==='実装のみ')
+    add('チーム規模×ポジション','大規模PJで実装専任→設計経験を別途確認','warn','設計書は誰が作りましたか？設計内容に意見を求められましたか？');
+  else if(team||pos)
+    add('チーム規模×ポジション','チーム規模とポジションの組み合わせは自然','ok','');
+
+  const hasDB=SEL_TECH.some(t=>t==='SQL')||BLANK_VAL['db']==='○ あり';
+  if(SEL_SYS.includes('Web系')&&SEL_TECH.length>0&&!hasDB&&BLANK_VAL['db']!=='○ あり')
+    add('Web系×DB記載なし','Web系でDBの記載・選択なし','warn','DBをまったく使わない開発でしたか？フロントエンド専任でしたか？バックエンドは別チームでしたか？');
+
+  if(SEL_SYS.includes('基幹システム')&&exp==='1〜2年'&&(pos==='SE'||pos==='アーキテクト'))
+    add('基幹×年数','基幹システムで1〜2年のSE・アーキテクト','danger','基幹システムのどの部分を担当しましたか？可用性・移行設計を自分でしましたか？上位SEのもとで動いていましたか？');
+
+  const blankX=Object.values(BLANK_VAL).filter(v=>v==='× なし').length;
+  if(blankX>=3)
+    add('空白の多さ','スキルシートの記載空白が3項目以上','warn','空白が多い項目について、担当外でしたか？省略しましたか？一つひとつ確認してください。');
+
+  if(!checks.length){el.innerHTML='<div class="empty-state">「基本情報」タブで情報を入力してください</div>';return;}
+
+  const dc=checks.filter(c=>c.level==='danger').length;
+  const wc=checks.filter(c=>c.level==='warn').length;
+  const oc=checks.filter(c=>c.level==='ok').length;
+
+  const sg=document.createElement('div');sg.className='sum-grid';
+  sg.innerHTML=`
+    <div class="sum-card"><div class="sum-num" style="color:#dc3545">${dc}</div><div class="sum-lab">要確認（重要）</div></div>
+    <div class="sum-card"><div class="sum-num" style="color:#ffc107">${wc}</div><div class="sum-lab">補足確認</div></div>
+    <div class="sum-card"><div class="sum-num" style="color:#198754">${oc}</div><div class="sum-lab">問題なし</div></div>`;
+  el.appendChild(sg);
+
+  if(dc>0){const ab=document.createElement('div');ab.style.cssText='padding:10px 14px;background:#f8d7da;border:1px solid #f5c2c7;border-radius:8px;font-size:13px;color:#842029;margin-bottom:10px';ab.textContent=`要確認が${dc}件あります。下記の質問を必ずヒアリングで使ってください。`;el.appendChild(ab);}
+
+  const sec=document.createElement('div');sec.className='card';
+  checks.forEach(c=>{
+    const cls=c.level==='danger'?'con-danger':c.level==='warn'?'con-warn':'con-ok';
+    const bc=c.level==='danger'?'badge-d':c.level==='warn'?'badge-w':'badge-o';
+    const bt=c.level==='danger'?'要確認':c.level==='warn'?'補足確認':'問題なし';
+    const row=document.createElement('div');row.className=`con-row ${cls}`;
+    row.innerHTML=`<div class="con-body"><div class="con-title">${c.label}</div><div class="con-desc">${c.desc}</div>${c.q?`<div class="con-q">確認質問：${c.q}</div>`:''}</div><span class="con-badge ${bc}">${bt}</span>`;
+    sec.appendChild(row);
+  });
+  el.appendChild(sec);
+}
+
+function sw(tab){
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',['input','questions','process','consistency'][i]===tab));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
+  document.getElementById('pane-'+tab).classList.add('on');
+  if(tab==='questions')renderQ();
+  if(tab==='consistency')renderCon();
+}
+
+function clearAll(){
+  if(!confirm('入力内容をすべてクリアしますか？'))return;
+  ['eng-name','eng-exp','eng-pos','eng-team','eng-scope','eng-note'].forEach(id=>{document.getElementById(id).value='';});
+  SEL_SYS=[];SEL_TECH=[];BLANK_VAL={};JUDGES={};MEMOS={};PROC_ROLES={};
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  renderBlank();renderQ();renderProc();renderCon();
+}
+
+document.getElementById('eng-pos').onchange=()=>{if(document.getElementById('pane-consistency').classList.contains('on'))renderCon();};
+document.getElementById('eng-exp').onchange=()=>{if(document.getElementById('pane-consistency').classList.contains('on'))renderCon();};
+document.getElementById('eng-team').onchange=()=>{if(document.getElementById('pane-consistency').classList.contains('on'))renderCon();};
+document.getElementById('eng-scope').onchange=()=>{if(document.getElementById('pane-consistency').classList.contains('on'))renderCon();};
+
+init();
+</script>
+</body>
+</html>
