@@ -10,15 +10,14 @@ body{font-family:'Meiryo UI','Hiragino Sans',sans-serif;background:#f0f2f8;color
 .header{background:#1F3864;color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
 .header h1{font-size:16px;font-weight:600}
 .header .sub{font-size:11px;opacity:.7;margin-top:1px}
-.step-nav{display:flex;align-items:center;gap:0;background:#fff;border-bottom:1px solid #e0e6f0;padding:0 20px;overflow-x:auto}
-.step{display:flex;align-items:center;padding:12px 16px;font-size:12px;color:#aaa;white-space:nowrap;cursor:default;border-bottom:2px solid transparent}
-.step.done{color:#198754}
-.step.active{color:#1F3864;font-weight:600;border-bottom-color:#1F3864}
+.step-nav{display:flex;align-items:center;background:#fff;border-bottom:1px solid #e0e6f0;padding:0 20px;overflow-x:auto}
+.step{display:flex;align-items:center;padding:12px 14px;font-size:12px;color:#aaa;white-space:nowrap;border-bottom:2px solid transparent}
+.step.done{color:#198754}.step.active{color:#1F3864;font-weight:600;border-bottom-color:#1F3864}
 .step-num{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-right:6px;background:#e0e6f0;color:#aaa}
 .step.done .step-num{background:#d1e7dd;color:#198754}
 .step.active .step-num{background:#1F3864;color:#fff}
-.step-arrow{color:#ddd;margin:0 2px;font-size:12px}
-.container{max-width:800px;margin:0 auto;padding:20px 16px}
+.step-arrow{color:#ddd;margin:0 1px;font-size:12px}
+.container{max-width:820px;margin:0 auto;padding:20px 16px}
 .card{background:#fff;border-radius:12px;padding:20px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
 .card-title{font-size:13px;font-weight:700;color:#1F3864;margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid #e8edf5}
 .pane{display:none}.pane.on{display:block}
@@ -31,17 +30,11 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
 .chip-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .chip{padding:6px 14px;border-radius:20px;border:1.5px solid #dde2f0;cursor:pointer;font-size:12px;background:#f5f6fa;color:#555;transition:all .15s;user-select:none;font-weight:500}
 .chip.on{background:#1F3864;color:#fff;border-color:#1F3864}
-.chip:hover:not(.on){border-color:#2F5496;color:#2F5496}
 .btn{padding:10px 22px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;font-family:inherit;border:none;transition:all .15s}
-.btn-primary{background:#1F3864;color:#fff}
-.btn-primary:hover{background:#2F5496}
-.btn-secondary{background:#fff;color:#555;border:1.5px solid #dde2f0}
-.btn-secondary:hover{border-color:#1F3864;color:#1F3864}
-.btn-success{background:#198754;color:#fff}
+.btn-primary{background:#1F3864;color:#fff}.btn-primary:hover{background:#2F5496}
+.btn-secondary{background:#fff;color:#555;border:1.5px solid #dde2f0}.btn-secondary:hover{border-color:#1F3864;color:#1F3864}
 .btn-row{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
-
-/* STEP2: Yes/No */
-.yn-item{background:#fafbff;border:1px solid #e8edf5;border-radius:10px;padding:14px 16px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.yn-item{background:#fafbff;border:1px solid #e8edf5;border-radius:10px;padding:14px 16px;margin-bottom:8px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
 .yn-item.yes-sel{border-color:#badbcc;background:#f0fff4}
 .yn-item.no-sel{border-color:#f5c2c7;background:#fff5f5}
 .yn-q{font-size:13px;font-weight:500;color:#1a1a2e;line-height:1.55}
@@ -52,25 +45,23 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
 .yn-btn.no.sel{background:#f8d7da;border-color:#dc3545;color:#842029}
 .yn-btn:hover:not(.sel){background:#f0f4fa}
 .yn-category{font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px;display:flex;align-items:center;gap:6px}
-.yn-category::before{content:'';flex:1;height:1px;background:#e8edf5}
-.yn-category::after{content:'';flex:1;height:1px;background:#e8edf5}
+.yn-category::before,.yn-category::after{content:'';flex:1;height:1px;background:#e8edf5}
 .progress-wrap{margin-bottom:16px}
 .progress-label{display:flex;justify-content:space-between;font-size:12px;color:#888;margin-bottom:5px}
 .progress-bar{height:6px;background:#e8edf5;border-radius:3px;overflow:hidden}
 .progress-fill{height:100%;background:linear-gradient(90deg,#1F3864,#2F5496);border-radius:3px;transition:width .3s}
-
-/* STEP3: ヒアリング一覧 */
-.hearing-item{padding:14px 16px;border-left:3px solid #1F3864;background:#f5f7ff;border-radius:0 8px 8px 0;margin-bottom:8px}
+.hearing-item{padding:14px 16px;border-left:3px solid #1F3864;background:#f5f7ff;border-radius:0 8px 8px 0;margin-bottom:10px}
 .hearing-num{font-size:11px;font-weight:700;color:#1F3864;margin-bottom:4px}
-.hearing-q{font-size:13px;font-weight:500;color:#1a1a2e;line-height:1.55;margin-bottom:4px}
+.hearing-q{font-size:13px;font-weight:500;color:#1a1a2e;line-height:1.55;margin-bottom:6px}
+.hearing-drill{font-size:12px;color:#2F5496;background:#e8f0ff;padding:6px 10px;border-radius:6px;margin-bottom:4px;line-height:1.6}
 .hearing-why{font-size:11px;color:#888;line-height:1.5}
-.copy-box{background:#1a1a2e;color:#e8edf5;border-radius:10px;padding:16px;font-size:12px;line-height:1.8;white-space:pre-wrap;margin-bottom:10px;font-family:monospace}
+.lang-block{margin-top:12px;padding:12px 14px;background:#fff8e1;border:1.5px solid #ffc107;border-radius:8px}
+.lang-block-title{font-size:11px;font-weight:700;color:#664d03;margin-bottom:6px}
+.lang-q{font-size:12px;color:#333;margin-bottom:5px;padding-left:10px;border-left:2px solid #ffc107;line-height:1.6}
+.copy-box{background:#1a1a2e;color:#e8edf5;border-radius:10px;padding:16px;font-size:12px;line-height:1.8;white-space:pre-wrap;margin-bottom:10px;font-family:monospace;max-height:300px;overflow-y:auto}
 .copy-btn{display:flex;align-items:center;gap:6px;padding:8px 16px;background:#f5f6fa;border:1.5px solid #dde2f0;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;color:#1F3864;transition:all .15s}
-.copy-btn:hover{background:#e8edf5}
-.copy-btn.copied{background:#d1e7dd;border-color:#198754;color:#0f5132}
+.copy-btn:hover{background:#e8edf5}.copy-btn.copied{background:#d1e7dd;border-color:#198754;color:#0f5132}
 .no-items{text-align:center;padding:30px;color:#aaa;font-size:13px}
-
-/* STEP4: ヒアリング結果 */
 .result-item{background:#fafbff;border:1px solid #e8edf5;border-radius:10px;padding:14px 16px;margin-bottom:10px}
 .result-q{font-size:13px;font-weight:500;color:#1a1a2e;margin-bottom:10px;line-height:1.5}
 .result-btns{display:flex;gap:6px;flex-wrap:wrap}
@@ -79,8 +70,6 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
 .rbtn.partial.sel{background:#fff3cd;border-color:#ffc107;color:#664d03}
 .rbtn.ng.sel{background:#f8d7da;border-color:#dc3545;color:#842029}
 .rbtn:hover:not(.sel){background:#f0f4fa}
-
-/* STEP5: レベル判定 */
 .level-card{padding:24px;border-radius:12px;text-align:center;margin-bottom:16px}
 .level-L1{background:linear-gradient(135deg,#e3f2fd,#bbdefb);border:2px solid #90caf9}
 .level-L2{background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:2px solid #a5d6a7}
@@ -90,28 +79,18 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
 .level-label{font-size:36px;font-weight:800;margin-bottom:4px}
 .level-name{font-size:16px;font-weight:700;margin-bottom:8px}
 .level-desc{font-size:13px;color:#555;line-height:1.6}
-.skill-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px}
-.skill-table th{background:#f0f4fa;padding:8px 10px;text-align:left;font-weight:600;color:#555;border-bottom:2px solid #e0e6f0}
-.skill-table td{padding:8px 10px;border-bottom:1px solid #e8edf5;vertical-align:top}
-.skill-table tr:last-child td{border-bottom:none}
-.need-update{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600}
-.need-yes{background:#fff3cd;color:#664d03}
-.need-no{background:#d1e7dd;color:#0f5132}
-.summary-box{background:#f5f7ff;border:1px solid #dde2f0;border-radius:10px;padding:16px;margin-bottom:14px;font-size:13px;line-height:1.8}
+.summary-box{background:#f5f7ff;border:1px solid #dde2f0;border-radius:10px;padding:16px;margin-bottom:14px;font-size:13px;line-height:1.9}
 .summary-box strong{color:#1F3864}
+.py-use-wrap{display:none;margin-top:8px}
+.py-use-wrap.show{display:block}
 </style>
 </head>
 <body>
-
 <div class="header">
-  <div>
-    <h1>エンジニアスキルチェック</h1>
-    <div class="sub">アサイン担当者向けヒアリングガイド</div>
-  </div>
+  <div><h1>エンジニアスキルチェック</h1><div class="sub">アサイン担当者向けヒアリングガイド</div></div>
   <div style="font-size:11px;opacity:.6" id="header-name"></div>
 </div>
-
-<div class="step-nav" id="step-nav">
+<div class="step-nav">
   <div class="step active" id="snav-1"><span class="step-num">1</span>基本情報</div>
   <div class="step-arrow">›</div>
   <div class="step" id="snav-2"><span class="step-num">2</span>確認項目</div>
@@ -122,38 +101,42 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
   <div class="step-arrow">›</div>
   <div class="step" id="snav-5"><span class="step-num">5</span>レベル判定</div>
 </div>
-
 <div class="container">
 
-<!-- STEP1: 基本情報 -->
+<!-- STEP1 -->
 <div id="pane-1" class="pane on">
   <div class="card">
     <div class="card-title">STEP 1　エンジニアの基本情報を入力</div>
     <div class="row3">
       <div><label>エンジニア名</label><input type="text" id="eng-name" placeholder="山田 太郎"></div>
       <div><label>経験年数</label><select id="eng-exp">
-        <option value="">選択してください</option>
-        <option value="1">1年未満</option><option value="2">1〜2年</option>
-        <option value="4">3〜5年</option><option value="7">5〜8年</option>
-        <option value="9">8〜10年</option><option value="11">10年以上</option>
+        <option value="">選択</option><option value="1">1年未満</option><option value="2">1〜2年</option>
+        <option value="4">3〜5年</option><option value="7">5〜8年</option><option value="9">8〜10年</option><option value="11">10年以上</option>
       </select></div>
-      <div><label>ポジション（スキルシート記載）</label><select id="eng-pos">
-        <option value="">選択してください</option>
-        <option>PG（プログラマー）</option><option>SE（システムエンジニア）</option>
-        <option>リーダー/PL</option><option>PM</option><option>PMO</option>
-        <option>アーキテクト</option><option>コンサルタント</option><option>インフラエンジニア</option>
+      <div><label>ポジション</label><select id="eng-pos">
+        <option value="">選択</option>
+        <option value="PG">PG（プログラマー）</option>
+        <option value="SE">SE（システムエンジニア）</option>
+        <option value="lead">リーダー/PL</option>
+        <option value="PM">PM</option>
+        <option value="PMO">PMO</option>
+        <option value="arch">アーキテクト</option>
+        <option value="consul">コンサルタント</option>
+        <option value="infra">インフラエンジニア</option>
       </select></div>
     </div>
     <div class="row2" style="margin-top:0">
       <div><label>チーム規模</label><select id="eng-team">
-        <option value="">選択してください</option>
-        <option>1〜3名</option><option>4〜10名</option><option>11〜30名</option><option>30名以上</option><option>不明</option>
+        <option value="">選択</option><option>1〜3名</option><option>4〜10名</option>
+        <option>11〜30名</option><option>30名以上</option><option>不明</option>
       </select></div>
       <div><label>担当工程</label><select id="eng-scope">
-        <option value="">選択してください</option>
+        <option value="">選択</option>
         <option>全工程（要件定義〜運用）</option><option>上流（要件定義・基本設計）</option>
         <option>中流（詳細設計・実装）</option><option>下流（テスト・運用）</option>
-        <option>実装のみ</option><option>運用保守のみ</option><option>不明</option>
+        <option>実装のみ</option><option>運用保守のみ</option>
+        <option>PM/PMO工程</option><option>コンサル工程（提案〜推進）</option>
+        <option>インフラ設計〜構築</option><option>不明</option>
       </select></div>
     </div>
     <div style="margin-top:12px">
@@ -161,8 +144,17 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
       <div class="chip-wrap" id="chips-sys"></div>
     </div>
     <div style="margin-top:12px">
-      <label>主要技術・言語（複数選択可）</label>
-      <div class="chip-wrap" id="chips-tech"></div>
+      <label>主要言語（複数選択可）</label>
+      <div class="chip-wrap" id="chips-lang"></div>
+    </div>
+    <!-- Python用途選択（Pythonを選んだときのみ表示） -->
+    <div class="py-use-wrap" id="py-use-wrap">
+      <label>Python の主な用途（複数選択可）</label>
+      <div class="chip-wrap" id="chips-pyuse"></div>
+    </div>
+    <div style="margin-top:12px">
+      <label>フレームワーク・DB・ツール（複数選択可）</label>
+      <div class="chip-wrap" id="chips-fw"></div>
     </div>
   </div>
   <div class="btn-row">
@@ -171,10 +163,10 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
   </div>
 </div>
 
-<!-- STEP2: Yes/No確認 -->
+<!-- STEP2 -->
 <div id="pane-2" class="pane">
   <div class="card">
-    <div class="card-title">STEP 2　スキルシートの記載内容を確認（全項目にYes/Noで回答してください）</div>
+    <div class="card-title">STEP 2　スキルシートの記載内容を確認（全項目にYes/Noで回答）</div>
     <div class="progress-wrap">
       <div class="progress-label"><span id="prog-text">0 / 0 項目回答済み</span><span id="prog-pct">0%</span></div>
       <div class="progress-bar"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
@@ -187,18 +179,16 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
   </div>
 </div>
 
-<!-- STEP3: ヒアリング一覧 -->
+<!-- STEP3 -->
 <div id="pane-3" class="pane">
-  <div class="card" id="hearing-card">
+  <div class="card">
     <div class="card-title">STEP 3　ヒアリング項目一覧 <span id="hearing-count" style="font-size:12px;color:#dc3545;font-weight:400"></span></div>
     <div id="hearing-area"></div>
   </div>
   <div class="card" id="copy-card" style="display:none">
     <div class="card-title">コピー用テキスト <span style="font-size:11px;color:#888;font-weight:400">— メモ帳等に貼り付けて使用できます</span></div>
     <div class="copy-box" id="copy-box"></div>
-    <button class="copy-btn" id="copy-btn" onclick="copyText()">
-      <span>📋</span><span id="copy-label">ヒアリング項目をコピー</span>
-    </button>
+    <button class="copy-btn" id="copy-btn" onclick="copyText()"><span>📋</span><span id="copy-label">ヒアリング項目をコピー</span></button>
   </div>
   <div class="btn-row">
     <button class="btn btn-primary" onclick="goStep4()">ヒアリング結果を入力 →</button>
@@ -206,7 +196,7 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
   </div>
 </div>
 
-<!-- STEP4: ヒアリング結果入力 -->
+<!-- STEP4 -->
 <div id="pane-4" class="pane">
   <div class="card">
     <div class="card-title">STEP 4　ヒアリング結果を入力</div>
@@ -219,7 +209,7 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
   </div>
 </div>
 
-<!-- STEP5: レベル判定 -->
+<!-- STEP5 -->
 <div id="pane-5" class="pane">
   <div class="card">
     <div class="card-title">STEP 5　スキルレベル判定結果</div>
@@ -229,196 +219,480 @@ input:focus,select:focus{border-color:#1F3864;box-shadow:0 0 0 3px rgba(31,56,10
     <button class="btn btn-secondary" onclick="clearAll()">新規ヒアリングを開始</button>
   </div>
 </div>
-
-</div><!-- /container -->
+</div>
 
 <script>
 const SYS_LIST=['業務系','Web系','基幹システム','組込み/IoT','社内システム','EC/BtoC','SaaS','モバイル','ゲーム','その他'];
-const TECH_LIST=['Java','Python','PHP','JavaScript/TS','C#','Go','Ruby','Kotlin','Swift','SQL','VBA','AWS','Azure','GCP','Docker/K8s'];
 
-// Yes/No確認項目マスタ
-// {cat:カテゴリ, q:質問, sub:補足, yes_ok:trueならYesが正常, hearing_q:ヒアリング質問, hearing_why:なぜ聞くか}
-const YN_MASTER = {
-  // ── 共通（全ジャンル） ──────────────────────────────────────────────────────
-  common: [
+const LANG_LIST=[
+  'Java','Python','PHP','JavaScript/TypeScript','C#','Go','Ruby','Kotlin','Swift',
+  'C/C++','Dart(Flutter)','COBOL','VBA','SQL','R','Scala','その他'
+];
+
+const PY_USE_LIST=['Web開発','機械学習(ML)','AI・LLM連携','データ分析','データサイエンス','自動化・スクリプト','その他'];
+
+const FW_LIST=[
+  // Java
+  'Spring Boot','Spring MVC','Hibernate/JPA','MyBatis',
+  // Python
+  'Django','FastAPI','Flask','scikit-learn','TensorFlow','PyTorch','pandas/numpy','LangChain',
+  // PHP
+  'Laravel','CakePHP','Symfony',
+  // JS/TS
+  'React','Vue.js','Angular','Next.js','Nuxt.js','Node.js/Express','NestJS',
+  // C#
+  'ASP.NET Core','.NET MAUI','Entity Framework',
+  // Ruby
+  'Ruby on Rails',
+  // Mobile
+  'Flutter','SwiftUI','Jetpack Compose','React Native',
+  // DB
+  'MySQL','PostgreSQL','Oracle DB','SQL Server','MongoDB','Redis','DynamoDB','Elasticsearch',
+  // Infra/Cloud
+  'AWS(各種)','Azure(各種)','GCP(各種)','Terraform','Ansible','Docker','Kubernetes',
+  // Other
+  'その他FW/ライブラリ'
+];
+
+// 言語・FW固有の深掘り質問
+const LANG_DRILL = {
+  'Java': [
+    'SpringのDI（依存性注入）とAOPをどう使いましたか？@Transactionalの動作原理を説明できますか？',
+    'JVMのメモリ管理（ヒープ・GC）を意識したチューニングをしたことはありますか？',
+    'マルチスレッド処理（ExecutorService・CompletableFuture等）を実装しましたか？',
+  ],
+  'Python': {
+    'Web開発': [
+      'Django/FastAPIでの認証（JWT・セッション）実装経験を教えてください。',
+      'ORMでN+1問題を経験しましたか？どう対処しましたか？',
+      '非同期処理（async/await・Celery）をどう活用しましたか？',
+    ],
+    '機械学習(ML)': [
+      'モデルの学習・評価・チューニングのパイプラインを自分で構築しましたか？',
+      '過学習への対処（正則化・ドロップアウト・交差検証等）を説明できますか？',
+      '本番環境へのモデルデプロイ（MLflow・Sagemaker等）を担当しましたか？',
+    ],
+    'AI・LLM連携': [
+      'LangChain・LlamaIndex等でどんなRAG構成を作りましたか？',
+      'プロンプトエンジニアリングで工夫した点を教えてください。',
+      'LLMのトークンコストや遅延を考慮した設計をしましたか？',
+    ],
+    'データ分析': [
+      'pandas・polarsでどんなデータ加工・集計をしましたか？',
+      '分析結果をどのように可視化・報告しましたか？（Tableau・Power BI・matplotlib等）',
+      'データクレンジング（欠損値・外れ値処理）の方針をどう決めましたか？',
+    ],
+    'データサイエンス': [
+      '統計的仮説検定を実務でどう活用しましたか？',
+      'A/Bテストの設計・分析を担当したことはありますか？',
+      'ビジネス課題をデータ分析課題に落とし込む際に何を意識しますか？',
+    ],
+    '自動化・スクリプト': [
+      '定期実行・スケジューリングをどう実装しましたか？（cron・Airflow等）',
+      'エラー発生時の通知・リトライ処理をどう設計しましたか？',
+      '複数システムにまたがる自動化フローを構築しましたか？',
+    ],
+  },
+  'PHP': [
+    'PSR（コーディング規約）を意識した実装をしましたか？',
+    'Composerでの依存管理・バージョン競合への対処経験はありますか？',
+    'PHPのセキュリティリスク（SQLインジェクション・XSS・CSRF）への具体的な対策を説明してください。',
+  ],
+  'JavaScript/TypeScript': [
+    'TypeScriptの型設計（Generic・Union型・型ガード等）を活用しましたか？',
+    'イベントループ・Promiseチェーン・async/awaitの違いを説明できますか？',
+    'バンドラー（Webpack・Vite等）の設定やパフォーマンス最適化を担当しましたか？',
+  ],
+  'C#': [
+    'async/await・Taskを使った非同期処理をどう設計しましたか？',
+    'DIコンテナ（Microsoft.Extensions.DependencyInjection等）を使ったアーキテクチャ設計の経験はありますか？',
+    'LINQを実務でどう活用しましたか？パフォーマンスへの影響を意識しましたか？',
+  ],
+  'Go': [
+    'goroutineとchannelを使った並行処理をどう設計しましたか？競合状態への対処は？',
+    'インターフェースを使った依存性逆転をどう実装しましたか？',
+    'Goのエラーハンドリング（errors.Is/As・カスタムエラー）をどう設計しましたか？',
+  ],
+  'Ruby': [
+    'Ruby on RailsのActive Record・マイグレーション管理をどう運用しましたか？',
+    'RubyのメタプログラミングやDSLを実務で活用しましたか？',
+    'RSpecでのテスト設計（FactoryBot・shared_examples等）の経験を教えてください。',
+  ],
+  'Kotlin': [
+    'Coroutinesを使った非同期処理をどう設計しましたか？',
+    'Kotlinのデータクラス・シールドクラス・拡張関数を実務でどう活用しましたか？',
+    'AndroidではJetpack Compose・ViewModelをどう組み合わせて設計しましたか？',
+  ],
+  'Swift': [
+    'SwiftUIとUIKitをどう使い分けましたか？Combineやasync/awaitは活用しましたか？',
+    'iOSのメモリ管理（ARC・weak/strong参照）で問題が起きた経験はありますか？',
+    'XCTestでのUIテスト・ユニットテストをどう設計しましたか？',
+  ],
+  'C/C++': [
+    'メモリ管理（malloc/free・new/delete・スマートポインタ）でのメモリリーク対策をどうしましたか？',
+    'マルチスレッド（pthread・mutex・セマフォ）を使った並行処理の経験はありますか？',
+    'クロスプラットフォームビルド（CMake等）の設定を担当しましたか？割り込み処理やリアルタイム制約はありましたか？',
+  ],
+  'Dart(Flutter)': [
+    'FlutterのState管理（Provider・Riverpod・Bloc等）をどう選定・設計しましたか？',
+    'iOS・Androidへの同時対応でプラットフォーム固有の処理（Platform Channel）をどう扱いましたか？',
+    'Flutterアプリのパフォーマンス最適化（ウィジェットの再ビルド最小化等）を担当しましたか？',
+  ],
+  'COBOL': [
+    '担当したCOBOLシステムはバッチ処理中心でしたか？オンライン処理もありましたか？',
+    'COBOL特有のデータ構造（WORKING-STORAGE・PICTURE句等）の設計経験を教えてください。',
+    'レガシーシステムの保守・改修で最も苦労した点と対処方法を教えてください。モダン化（Java等への移行）の経験はありますか？',
+  ],
+  'VBA': [
+    'VBAでExcel以外のアプリケーション（Access・Outlook・Word等）との連携を実装しましたか？',
+    '処理速度の最適化（ScreenUpdating停止・配列活用等）を担当しましたか？',
+    'エラーハンドリング（On Error GoTo）と運用を考慮したログ設計をしましたか？',
+  ],
+  'SQL': [
+    'パフォーマンスが低いクエリをEXPLAINで分析し改善した経験はありますか？',
+    'ウィンドウ関数・CTEを実務でどう活用しましたか？',
+    'トランザクション設計（分離レベル・デッドロック対策）を担当したことはありますか？',
+  ],
+  // FW固有
+  'Spring Boot': [
+    'Spring SecurityでJWT認証・ロールベースのアクセス制御を実装しましたか？',
+    'Spring BatchやSpring Schedulerでバッチ処理を設計しましたか？',
+  ],
+  'Laravel': [
+    'LaravelのEloquentリレーション（hasMany・belongsToMany等）とEager Loadingをどう活用しましたか？',
+    'Laravelのキュー・ジョブをどう設計しましたか？失敗ジョブの処理は？',
+  ],
+  'React': [
+    'カスタムフック・useContext・useReducerを使った状態管理設計の経験を教えてください。',
+    'React QueryやSWRを使ったサーバー状態管理はしましたか？',
+  ],
+  'Next.js': [
+    'SSR・SSG・ISRをどう使い分けましたか？選定の根拠は？',
+    'Next.jsのApp RouterとPages Routerの違いを実務でどう判断しましたか？',
+  ],
+  'Vue.js': [
+    'Vuexまたはピニア（Pinia）での状態管理設計の経験を教えてください。',
+    'Vue 2からVue 3への移行を担当したことはありますか？',
+  ],
+  'Django': [
+    'Django ORMのselect_related・prefetch_relatedをどう使いましたか？',
+    'Django REST FrameworkでAPIを設計した経験と、認証方式を教えてください。',
+  ],
+  'FastAPI': [
+    'Pydanticを使ったリクエスト・レスポンスのバリデーション設計を教えてください。',
+    'FastAPIの非同期処理（async/await）をどう活用しましたか？',
+  ],
+  'Oracle DB': [
+    'Oracleのパーティショニング・索引設計をどう行いましたか？',
+    'PL/SQLのストアドプロシージャ・トリガーを実務で実装しましたか？',
+    'Oracle固有の機能（ヒント句・Flashback・AWRレポート等）を活用した経験はありますか？',
+  ],
+  'PostgreSQL': [
+    'PostgreSQL固有の機能（JSONB・配列型・全文検索等）を活用しましたか？',
+    'PostgreSQLのVACUUM・autovacuumの設定・運用経験はありますか？',
+  ],
+  'MongoDB': [
+    'MongoDBのドキュメント設計（埋め込みvs参照）をどう判断しましたか？',
+    'MongoDBのアグリゲーションパイプラインを使った複雑な集計経験はありますか？',
+  ],
+  'Terraform': [
+    'Terraformのステート管理（S3・Terraform Cloud等）をどう設計しましたか？',
+    'モジュール化した設計・複数環境（dev/stg/prd）への適用経験はありますか？',
+  ],
+  'Kubernetes': [
+    'K8sのPod・Deployment・Service・Ingressの設計経験を教えてください。',
+    'HPA（水平オートスケール）・リソース制限の設計をしましたか？',
+    'Helmチャートの作成・管理経験はありますか？',
+  ],
+};
+
+// STEP2確認項目マスタ
+const YN = {
+  common:[
     {cat:'担当範囲の明確さ',
      q:'スキルシートに担当した機能・画面・工程が具体的に書いてありますか？',
-     sub:'「開発に携わった」のような曖昧な記載は×',
+     sub:'「開発に携わった」等の曖昧な記載は×',
      hearing_q:'具体的にどの機能・画面・モジュールを担当しましたか？チームの何名でしたか？',
-     hearing_why:'曖昧な記載の場合、チームの成果を個人の成果として記載している可能性がある'},
+     drill:'その作業の中で、自分が0から考えて判断した部分はどこですか？上位の方の指示で動いた部分と、自分で主体的に動いた部分を分けて教えてください。',
+     hearing_why:'曖昧な記載はチームの成果を個人の成果として記載している可能性がある'},
     {cat:'担当範囲の明確さ',
      q:'チーム規模と自分のポジション・役割が明記されていますか？',
      sub:'規模が分からないと1人称での経験か判断できない',
      hearing_q:'このプロジェクトは何名チームでしたか？あなたの担当範囲はどこからどこまでですか？',
+     drill:'チームの中であなたより上のポジションの方は何名いましたか？その方たちとの役割分担を教えてください。',
      hearing_why:'規模感と役割が分からないとスキルレベルを正確に判断できない'},
     {cat:'1人称の深さ',
      q:'「担当した」「設計した」等の記載で、自分が主体的に行ったことが分かりますか？',
      sub:'「参加した」「支援した」は1人称経験ではない可能性が高い',
      hearing_q:'その作業はあなたが主体的に行いましたか？それとも上位の方の補佐でしたか？',
+     drill:'最終的な判断・決定をあなた自身が行った場面を具体的に教えてください。また、その判断に対して誰かのレビューや承認を得ましたか？',
      hearing_why:'SES多重構造では上位者の作業を自分の経験として記載するケースがある'},
-    {cat:'経験の整合性',
-     q:'経験年数と担当工程・ポジションが整合していますか？',
-     sub:'例：1〜2年でアーキテクト・全工程担当は不自然',
-     hearing_q:'このポジションを担当した時点での経験年数はどれくらいでしたか？',
-     hearing_why:'年数とポジションが合わない場合、誇張している可能性がある'},
-    {cat:'経験の整合性',
-     q:'複数案件の経験年数の合計がキャリア年数の範囲内に収まっていますか？',
-     sub:'合計年数がキャリア年数を大幅に超える場合は要確認',
-     hearing_q:'これらの案件は並行して参加していましたか？それぞれの参加割合は？',
-     hearing_why:'経験を水増しする典型的なパターン'},
   ],
-  // ── 開発系 ──────────────────────────────────────────────────────────────────
-  dev: [
+  dev:[
     {cat:'技術の深さ',
      q:'使用した言語・フレームワークのバージョンや使用目的が記載されていますか？',
      sub:'「Java使用」だけでは経験の深さが分からない',
      hearing_q:'このフレームワークを使った理由と、どんな場面で使いましたか？バージョンは何でしたか？',
+     drill:'そのバージョンを選んだ理由はありますか？バージョンアップの対応や、バージョン間の違いで困ったことはありましたか？',
      hearing_why:'バージョンを意識していない場合、表面的な使用にとどまっている可能性がある'},
     {cat:'技術の深さ',
      q:'DBの記載がありますか？（MySQL・PostgreSQL・Oracle等）',
      sub:'バックエンド開発でDBなしは不自然',
      hearing_q:'DBはどう使いましたか？テーブル設計を自分でしましたか？',
+     drill:'テーブル設計で正規化の判断をしたことはありますか？インデックス設計はどうやって行いましたか？N+1問題に遭遇したことはありますか？',
      hearing_why:'DBの記載がない場合、フロント専任またはDB担当が別チームの可能性がある'},
     {cat:'設計経験',
      q:'設計成果物（設計書・ER図・API仕様等）の記載がありますか？',
      sub:'SEと書いているのに設計書の記載がない場合は要確認',
      hearing_q:'設計書は自分で書きましたか？それとも読む立場でしたか？誰がレビューしましたか？',
+     drill:'設計書を書く際に、どんな観点で設計しましたか？将来の拡張性や保守性を意識して設計判断をした具体例を教えてください。レビューで指摘された内容はどんなものでしたか？',
      hearing_why:'SEを名乗っているが実態はPGというケースが多い'},
     {cat:'設計経験',
      q:'テスト工程の記載がありますか？（単体テスト・結合テスト等）',
      sub:'テスト経験がないエンジニアは品質意識が低い可能性',
      hearing_q:'テストケースを自分で作りましたか？どんな観点で作りましたか？',
+     drill:'正常系だけでなく異常系・境界値のテストケースを自分で設計しましたか？バグが見つかったときの原因分析と再発防止まで担当しましたか？',
      hearing_why:'テスト記載がない場合、テストは別チーム担当またはテスト経験なしの可能性'},
     {cat:'本番経験',
      q:'本番リリース・稼働実績の記載がありますか？',
      sub:'PoC・社内ツールのみの場合は規模感が異なる',
      hearing_q:'このシステムは本番稼働しましたか？ユーザーは何名くらいでしたか？',
-     hearing_why:'開発途中で終了またはPoC・試作のみの経験と本番稼働では実力が大きく異なる'},
+     drill:'リリース作業を自分で担当しましたか？ロールバック手順は準備しましたか？リリース後に障害が発生したことはありますか？その時の対応を教えてください。',
+     hearing_why:'開発途中終了またはPoC・試作のみの経験と本番稼働では実力が大きく異なる'},
+    {cat:'コードの品質',
+     q:'コードレビューや品質管理の記載がありますか？',
+     sub:'レビュー経験なしの場合、コード品質への意識が不明',
+     hearing_q:'コードレビューを受ける立場・行う立場どちらも経験しましたか？',
+     drill:'レビューで指摘されて印象に残っている内容を教えてください。また、自分がレビュアーとして指摘した観点（可読性・パフォーマンス・セキュリティ等）を教えてください。',
+     hearing_why:'レビュー経験の有無でコード品質への意識レベルが大きく変わる'},
+    {cat:'問題解決力',
+     q:'技術的な課題解決や改善提案の記載がありますか？',
+     sub:'与えられた仕様をこなすだけか、自分で考えて改善できるかが重要',
+     hearing_q:'開発中に技術的な問題にぶつかった時、どうやって解決しましたか？具体例を教えてください。',
+     drill:'その問題を解決するために複数の選択肢を比較検討しましたか？最終的な選択の根拠は何でしたか？解決後に同じ問題が起きないよう何か取り組みをしましたか？',
+     hearing_why:'問題解決の姿勢と思考プロセスがレベルを大きく左右する'},
   ],
-  // ── インフラ系 ──────────────────────────────────────────────────────────────
-  infra: [
-    {cat:'インフラ経験',
-     q:'構築・設定した環境（OS・MW・クラウド等）が具体的に記載されていますか？',
-     sub:'「サーバ構築」だけでは何をしたか分からない',
-     hearing_q:'どのOSとミドルウェアを構築しましたか？手順書はありましたか？',
-     hearing_why:'手順書通りの作業と自分で設計した経験は大きく異なる'},
-    {cat:'インフラ経験',
-     q:'クラウド（AWS・Azure・GCP等）の記載がありますか？',
-     sub:'2020年以降の案件でクラウドなしは確認が必要',
-     hearing_q:'本番環境はクラウドでしたか？オンプレでしたか？インフラ設計も担当しましたか？',
-     hearing_why:'クラウド未経験の場合、現在の市場ニーズとのギャップがある'},
-    {cat:'障害対応',
-     q:'障害対応・運用経験の記載がありますか？',
-     sub:'構築のみで運用経験なしの場合は稼働後の対応力が不明',
-     hearing_q:'障害が起きたときどう対応しましたか？原因特定の手順を教えてください。',
-     hearing_why:'構築だけで運用未経験の場合、本番環境での対応力が未知数'},
-  ],
-  // ── PM/PMO ─────────────────────────────────────────────────────────────────
-  pm: [
-    {cat:'マネジメント経験',
+  pm:[
+    {cat:'PM/PMO経験の種別（分岐確認）',
+     q:'スキルシートにビジネスサイド（発注者・事業会社）での経験が記載されていますか？',
+     sub:'ビジネスサイドかベンダー側かで以降の質問が変わります',
+     hearing_q:'これまでのPM/PMO経験はビジネスサイド（発注者）とベンダー側（受注者）どちらが多いですか？',
+     drill:'ビジネスサイドの場合：予算の決裁権をお持ちでしたか？決裁者（経営層・役員等）への調整や説得を自分で行ったことはありますか？ベンダー側の場合：ステークホルダー（顧客・エンド）との直接折衝を担当しましたか？ベンダー側の予算管理（工数管理・採算管理）を行いましたか？どちらでもない場合：顧客折衝として具体的にどんな調整を行いましたか？（例：要件変更の交渉、スケジュール調整、品質基準の合意等）マネジメントした人数は何名でしたか？',
+     hearing_why:'ビジネスサイドとベンダー側では求められるスキルと経験が大きく異なる'},
+    {cat:'マネジメントの深さ',
      q:'担当したプロジェクトの規模（人数・期間・予算）が記載されていますか？',
      sub:'規模感がないとPMとしての経験レベルが判断できない',
-     hearing_q:'担当したプロジェクトの最大規模（人数・期間・予算）を教えてください。',
+     hearing_q:'担当した中で最大規模のプロジェクトの人数・期間・予算規模を教えてください。',
+     drill:'そのプロジェクトでマネジメントした人数は何名ですか？外部ベンダーやパートナー会社も含む場合、その調整も担当しましたか？プロジェクトが遅延・炎上した場面があれば、どう対処しましたか？',
      hearing_why:'1〜3名プロジェクトのPMと30名以上のPMでは経験レベルが大きく異なる'},
-    {cat:'マネジメント経験',
-     q:'WBS作成・リスク管理・ステークホルダー調整等の具体的な成果物が記載されていますか？',
+    {cat:'マネジメントの深さ',
+     q:'WBS作成・リスク管理・課題管理等の具体的な成果物が記載されていますか？',
      sub:'「PM担当」だけでは何をしたか不明',
      hearing_q:'WBSを自分で作りましたか？リスク管理はどうやって行いましたか？',
+     drill:'WBSを作る際に、タスクの依存関係をどう整理しましたか？リスクが顕在化した際の対応策（コンティンジェンシープラン）を事前に準備しましたか？具体的にリスクが現実になった経験とその対処を教えてください。',
      hearing_why:'管理補助と主担当PMでは責任範囲が大きく異なる'},
-    {cat:'マネジメント経験',
-     q:'スケジュール遅延・課題対応等のトラブル経験が記載されていますか？',
-     sub:'「問題なく完了」ばかりは経験の浅さを示す可能性',
-     hearing_q:'プロジェクトで一番苦労した場面と、どう解決しましたか？',
-     hearing_why:'PMとして困難な状況への対処経験がないと実力を判断しにくい'},
+    {cat:'ステークホルダー管理',
+     q:'ステークホルダー管理・関係者調整の経験が記載されていますか？',
+     sub:'PMの中核スキルのひとつ',
+     hearing_q:'プロジェクトで利害関係が対立するステークホルダー間の調整を担当したことはありますか？',
+     drill:'具体的にどんな対立がありましたか？それをどうやって解決しましたか？経営層・役員レベルへの報告・説明を自分で担当したことはありますか？その際に準備したことを教えてください。',
+     hearing_why:'ステークホルダー調整力がPMとしての実力を最も表す'},
+    {cat:'QCD管理',
+     q:'QCD（品質・コスト・スケジュール）のトレードオフ判断をした経験が記載されていますか？',
+     sub:'PMの本質はQCDのバランス管理',
+     hearing_q:'スケジュール・コスト・品質のどれかを犠牲にしなければならない場面で、どう判断しましたか？',
+     drill:'その判断をどのように関係者に説明・合意しましたか？判断の結果として何がどう変わりましたか？その判断を振り返って、今なら違う選択をするとしたらどうしますか？',
+     hearing_why:'QCDのトレードオフ判断経験がPMとしての成熟度を示す'},
+    {cat:'PMO体制構築',
+     q:'PMOとして報告体制・プロセス標準化・ガバナンス整備の経験が記載されていますか？',
+     sub:'PMOはプロジェクト管理の仕組み自体を作る役割',
+     hearing_q:'PMOとして複数プロジェクトを横断的に管理した経験はありますか？どんな仕組みを作りましたか？',
+     drill:'PMO体制を整備する際に、どんな報告ルールや承認フローを設計しましたか？複数プロジェクト間でリソースが競合した場合、どう優先順位をつけましたか？',
+     hearing_why:'PMとPMOでは役割が異なり、PMOは仕組み作りが主業務'},
   ],
-  // ── コンサル ────────────────────────────────────────────────────────────────
-  consul: [
-    {cat:'コンサル業務',
+  consul:[
+    {cat:'コンサル経験の実態',
      q:'「提案した」「分析した」等の記載で、自分が主体的に行ったことが分かりますか？',
      sub:'「支援した」「補佐した」は主担当ではない',
-     hearing_q:'As-Is分析やTo-Be提案を自分で作りましたか？顧客に直接説明しましたか？',
+     hearing_q:'As-Is分析やTo-Be提案を自分で作りましたか？顧客に直接プレゼンしましたか？',
+     drill:'プレゼンの場で顧客から厳しい反論・質問が来た経験はありますか？どう対処しましたか？提案が通らなかった経験があれば、その理由と振り返りを教えてください。',
      hearing_why:'コンサル会社在籍でも実態は資料作成補助のみというケースが多い'},
-    {cat:'コンサル業務',
-     q:'ROI・KPI・ガバナンス等のコンサル用語を正しい文脈で使用していますか？',
+    {cat:'用語・手法の実践',
+     q:'ROI・KPI・MECEやフレームワーク活用の記載がありますか？',
      sub:'用語を並べるだけで意味を理解していない場合がある',
-     hearing_q:'スキルシートに「ROIを試算した」とありますが、計算式と実際の数字を教えてください。',
+     hearing_q:'スキルシートにROIを試算したとありますが、計算式と実際の数字・根拠を教えてください。',
+     drill:'ROIの試算で使った数値の根拠はどう収集しましたか？顧客にROIを説明した際に「その数字は信頼できるか」と問われた場合、どう説明しますか？KGIとKPIの違いを実務でどう使い分けましたか？',
      hearing_why:'コンサル用語を知っているかと実際に使えるかは別物'},
-    {cat:'コンサル業務',
+    {cat:'提案の実績',
      q:'提案が採用された実績や定量的な成果が記載されていますか？',
-     sub:'「〜の支援をした」だけでは成果が見えない',
+     sub:'「支援をした」だけでは成果が見えない',
      hearing_q:'提案が採用されたことはありますか？採用後の効果はどう測定しましたか？',
+     drill:'提案採用率はどれくらいでしたか？採用されなかった提案から学んだことは何ですか？提案後の実行フェーズまで関与した案件はありますか？その場合の実行上の課題と対処を教えてください。',
      hearing_why:'提案を作るだけと採用されて効果を出すことでは実力が全く異なる'},
+    {cat:'業界・業務知識',
+     q:'特定の業界や業務ドメインの専門知識が記載されていますか？',
+     sub:'コンサルは技術力だけでなく業界知識が価値になる',
+     hearing_q:'最も深く関わった業界・業務領域はどこですか？その分野のビジネス課題を自分の言葉で説明できますか？',
+     drill:'その業界特有の慣習・規制・課題を3つ挙げてください。顧客の担当者よりも業務を深く理解している自信がある領域はありますか？',
+     hearing_why:'業界知識がないコンサルは表面的な提案しかできない'},
+    {cat:'変革推進力',
+     q:'チェンジマネジメントや組織変革の推進経験が記載されていますか？',
+     sub:'コンサルの真価は変革を実行まで導けるか',
+     hearing_q:'提案した変革に対して現場から抵抗があった場合、どうやって乗り越えましたか？',
+     drill:'抵抗勢力に対してどんなアプローチを取りましたか？（説得・段階的導入・トップダウン等）変革が定着するまで関与した案件はありますか？定着を確認するためにどんな指標を設定しましたか？',
+     hearing_why:'提案を通すだけでなく実行・定着まで導く力がコンサルの本質的な価値'},
+    {cat:'ファシリテーション',
+     q:'ワークショップ・ファシリテーション等の記載がありますか？',
+     sub:'コンサルはファシリテーション力が重要',
+     hearing_q:'顧客を集めたワークショップやヒアリングセッションを自分で設計・ファシリテートしましたか？',
+     drill:'参加者が意見を言いにくい場面でどう場を作りましたか？議論が発散した場合にどう収束させましたか？ファシリテーションを通じて引き出せた重要な気づきの例を教えてください。',
+     hearing_why:'ファシリテーション経験がないと上流のコンサル業務の実態が薄い可能性がある'},
   ],
-  // ── Web系追加 ──────────────────────────────────────────────────────────────
-  web: [
+  infra:[
+    {cat:'インフラ設計経験',
+     q:'構築・設計したインフラ環境の概要が具体的に記載されていますか？',
+     sub:'「サーバ構築」だけでは何をしたか分からない',
+     hearing_q:'どのOSとミドルウェアを構築しましたか？手順書通りの作業でしたか？自分で設計しましたか？',
+     drill:'設計する際にどんな要件（可用性・パフォーマンス・コスト等）を考慮しましたか？設計書・パラメータシートを自分で作成しましたか？設計のレビューを誰かに受けましたか？',
+     hearing_why:'手順書通りの作業と自分で設計した経験は大きく異なる'},
+    {cat:'ネットワーク（NW）',
+     q:'NW設計・構築（ルーティング・VLAN・ファイアウォール等）の記載がありますか？',
+     sub:'インフラエンジニアにとってNW知識は基本',
+     hearing_q:'NW設計で担当した内容を教えてください。VLANやルーティングの設定を自分で行いましたか？',
+     drill:'NWトラブルが発生した際の切り分け手順を教えてください（pingからtracerouteの流れ等）。BGPやOSPF等のルーティングプロトコルを実務で扱ったことはありますか？ゼロトラストやSD-WAN等の新しいNWアーキテクチャに触れた経験はありますか？',
+     hearing_why:'NW設計経験の深さはインフラエンジニアとしての実力を大きく左右する'},
+    {cat:'サーバー',
+     q:'サーバーの性能設計・チューニング・監視の記載がありますか？',
+     sub:'構築のみと運用まで含むかで経験レベルが大きく変わる',
+     hearing_q:'サーバーの性能問題が発生したとき、どうやって原因を特定し対処しましたか？',
+     drill:'よく使うLinuxコマンドを10個挙げてください。サーバーの監視設計（どの指標を監視し、しきい値をどう設定するか）を担当したことはありますか？障害対応で最も苦労した経験を教えてください。',
+     hearing_why:'サーバーチューニングと障害対応の経験がインフラの実力を示す'},
+    {cat:'セキュリティ',
+     q:'セキュリティ設計・脆弱性対応の記載がありますか？',
+     sub:'現代のインフラでセキュリティ意識は必須',
+     hearing_q:'セキュリティ対策として具体的に何を担当しましたか？脆弱性対応の経験はありますか？',
+     drill:'OWASPのTop10を説明できますか？ペネトレーションテストやセキュリティ診断の実施・受診経験はありますか？インシデント発生時の対応フロー（検知→封じ込め→復旧→事後分析）を担当したことはありますか？',
+     hearing_why:'セキュリティ経験がないインフラエンジニアをセキュリティ要件の高い案件に送ると問題が起きる可能性がある'},
+    {cat:'クラウド',
+     q:'クラウド（AWS・Azure・GCP等）の設計・構築・運用の記載がありますか？',
+     sub:'2020年以降の案件でクラウドなしは確認が必要',
+     hearing_q:'クラウドでどんな構成を設計・構築しましたか？IaCの経験はありますか？',
+     drill:'マルチAZ・マルチリージョン構成を設計したことはありますか？TerraformやAnsible等のIaC（インフラのコード化）を実務で使いましたか？クラウドコスト最適化を担当したことはありますか？Well-Architectedフレームワークを意識した設計を行いましたか？',
+     hearing_why:'クラウド経験の深さはスキルシートの記載だけでは分かりにくく、深掘りが必要'},
+    {cat:'HA・DR設計',
+     q:'高可用性（HA）・災害対策（DR）設計の記載がありますか？',
+     sub:'ミッションクリティカルな案件で必要とされる上位スキル',
+     hearing_q:'RTO・RPOを意識した設計を担当したことはありますか？冗長化設計の経験を教えてください。',
+     drill:'RTO・RPOの数値をどうやって要件から導きましたか？フェールオーバーのテストを実施した経験はありますか？バックアップとリストアの手順を自分で設計・テストしましたか？',
+     hearing_why:'HA・DR設計は基幹系・ミッションクリティカル案件でのアサイン判断に重要'},
+    {cat:'運用・自動化',
+     q:'運用自動化・監視設計・CI/CDの記載がありますか？',
+     sub:'現代のインフラは自動化・効率化が重要',
+     hearing_q:'インフラ運用の自動化を担当したことはありますか？どんなツールを使いましたか？',
+     drill:'Ansible・Chef等の構成管理ツールをどう使いましたか？CI/CDパイプライン（インフラの自動テスト・デプロイ）を設計・構築したことはありますか？監視設計でどんなアラート体制を作りましたか？',
+     hearing_why:'手動運用のみか自動化まで経験があるかでインフラエンジニアの市場価値が大きく変わる'},
+  ],
+  web:[
     {cat:'Web固有',
      q:'フロントエンドとバックエンドのどちらを担当したか明記されていますか？',
      sub:'「Web開発」だけでは得意領域が不明',
      hearing_q:'フロントとバック、どちらが得意ですか？比率は何対何くらいでしたか？',
+     drill:'フルスタックと言える場合、どの部分が最も深く、どの部分が経験が浅いですか？バックエンドのAPI設計と、フロントのUIコンポーネント設計の両方を自分で行ったことはありますか？',
      hearing_why:'フロントとバックでは求められるスキルが大きく異なる'},
     {cat:'Web固有',
      q:'認証・セキュリティ対応の記載がありますか？',
      sub:'Webサービスでセキュリティ無考慮は危険',
      hearing_q:'ログイン・認証をどう実装しましたか？セキュリティ対策は何をしましたか？',
+     drill:'XSS・CSRF・SQLインジェクションそれぞれへの具体的な対処方法を教えてください。OAuth2.0やJWT認証を実装した経験はありますか？脆弱性診断を受けたことがある場合、どんな指摘があり、どう対処しましたか？',
      hearing_why:'セキュリティ意識がないエンジニアをWeb系案件に送ると問題が起きる可能性がある'},
   ],
-  // ── 業務系追加 ─────────────────────────────────────────────────────────────
-  biz: [
+  biz:[
     {cat:'業務系固有',
      q:'業務フロー・業務ルールの理解を示す記載がありますか？',
      sub:'業務系は技術だけでなく業務知識が重要',
      hearing_q:'担当したシステムの業務フローを説明してください。どの部門が使うシステムでしたか？',
+     drill:'業務フローの中で最も複雑だった処理ロジックを教えてください。現場の業務担当者にヒアリングして要件を引き出した経験はありますか？業務ルールの変更がシステムに影響した場面を教えてください。',
      hearing_why:'業務理解がないと業務系案件で顧客折衝ができない'},
     {cat:'業務系固有',
      q:'既存システムとの連携・データ移行の記載がありますか？',
      sub:'業務系は他システム連携が多く、この経験が重要',
      hearing_q:'他のシステムとの連携はありましたか？データ移行を担当しましたか？',
+     drill:'データ移行の際、データ品質の問題（欠損・不整合等）はありましたか？どう対処しましたか？連携方式（API・ファイル・DB直結等）をどう選定しましたか？移行リハーサルを実施しましたか？',
      hearing_why:'業務系の刷新・統合案件では連携・移行経験が必須になることが多い'},
   ],
 };
 
-// ステート
-let SEL_SYS=[], SEL_TECH=[], YN_ANSWERS={}, RESULT_ANSWERS={};
-let CURRENT_YN=[], HEARING_ITEMS=[];
+let SEL_SYS=[],SEL_LANG=[],SEL_PYUSE=[],SEL_FW=[];
+let YN_ANSWERS={},RESULT_ANSWERS={};
+let CURRENT_YN=[],HEARING_ITEMS=[];
 
 function init(){
-  const sw=document.getElementById('chips-sys');
-  SYS_LIST.forEach(s=>{
+  makeChips('chips-sys',SYS_LIST,SEL_SYS);
+  makeChips('chips-lang',LANG_LIST,SEL_LANG,onLangChange);
+  makeChips('chips-pyuse',PY_USE_LIST,SEL_PYUSE);
+  makeChips('chips-fw',FW_LIST,SEL_FW);
+}
+
+function makeChips(id,list,arr,cb){
+  const el=document.getElementById(id);
+  list.forEach(s=>{
     const c=document.createElement('div');c.className='chip';c.textContent=s;
-    c.onclick=()=>{toggle(SEL_SYS,s);c.classList.toggle('on',SEL_SYS.includes(s));};
-    sw.appendChild(c);
-  });
-  const tw=document.getElementById('chips-tech');
-  TECH_LIST.forEach(s=>{
-    const c=document.createElement('div');c.className='chip';c.textContent=s;
-    c.onclick=()=>{toggle(SEL_TECH,s);c.classList.toggle('on',SEL_TECH.includes(s));};
-    tw.appendChild(c);
+    c.onclick=()=>{
+      const i=arr.indexOf(s);i>=0?arr.splice(i,1):arr.push(s);
+      c.classList.toggle('on',arr.includes(s));
+      if(cb)cb();
+    };
+    el.appendChild(c);
   });
 }
 
-function toggle(arr,val){const i=arr.indexOf(val);i>=0?arr.splice(i,1):arr.push(val);}
+function onLangChange(){
+  const hasPy=SEL_LANG.includes('Python');
+  document.getElementById('py-use-wrap').classList.toggle('show',hasPy);
+}
+
+function getLangDrills(){
+  const drills=[];
+  // 言語固有
+  SEL_LANG.forEach(lang=>{
+    const d=LANG_DRILL[lang];
+    if(!d)return;
+    if(Array.isArray(d)){
+      drills.push({title:`【${lang}固有の深掘り質問】`,qs:d});
+    } else {
+      // Python用途別
+      SEL_PYUSE.forEach(use=>{
+        if(d[use]) drills.push({title:`【Python（${use}）固有の深掘り質問】`,qs:d[use]});
+      });
+      if(SEL_PYUSE.length===0 && d['Web開発']){
+        drills.push({title:'【Python固有の深掘り質問（用途を選択するとより詳細になります）】',qs:d['Web開発']});
+      }
+    }
+  });
+  // FW固有
+  SEL_FW.forEach(fw=>{
+    const d=LANG_DRILL[fw];
+    if(d&&Array.isArray(d)) drills.push({title:`【${fw}固有の深掘り質問】`,qs:d});
+  });
+  return drills;
+}
 
 function goStep2(){
   const pos=document.getElementById('eng-pos').value;
   if(!pos){alert('ポジションを選択してください');return;}
-  buildYN(pos);
-  goStep(2);
+  buildYN(pos);goStep(2);
   document.getElementById('header-name').textContent=document.getElementById('eng-name').value||'';
 }
 
 function buildYN(pos){
-  // 必須：共通
-  let items=[...YN_MASTER.common];
-  // ポジション別
-  if(pos.includes('PG')||pos.includes('SE')||pos.includes('アーキテクト'))items=[...items,...YN_MASTER.dev];
-  if(pos.includes('インフラ'))items=[...items,...YN_MASTER.infra];
-  if(pos.includes('PM')||pos.includes('PMO'))items=[...items,...YN_MASTER.pm];
-  if(pos.includes('コンサル'))items=[...items,...YN_MASTER.consul];
-  // システム種別別
-  if(SEL_SYS.includes('Web系'))items=[...items,...YN_MASTER.web];
-  if(SEL_SYS.includes('業務系')||SEL_SYS.includes('基幹システム'))items=[...items,...YN_MASTER.biz];
-  CURRENT_YN=items;
-  renderYN();
+  let items=[...YN.common];
+  if(['PG','SE','lead','arch'].includes(pos))items=[...items,...YN.dev];
+  if(['PM','PMO'].includes(pos))items=[...items,...YN.pm];
+  if(pos==='consul')items=[...items,...YN.consul];
+  if(pos==='infra')items=[...items,...YN.infra];
+  if(SEL_SYS.some(s=>['Web系','EC/BtoC','SaaS'].includes(s)))items=[...items,...YN.web];
+  if(SEL_SYS.some(s=>['業務系','基幹システム'].includes(s)))items=[...items,...YN.biz];
+  CURRENT_YN=items;renderYN();
 }
 
 function renderYN(){
@@ -442,17 +716,14 @@ function renderYN(){
     </div>`;
     el.appendChild(div);
   });
-  updateProgress();
+  updateProg();
 }
 
-function answerYN(i,val){
-  YN_ANSWERS[i]=val;
-  renderYN();
-}
+function answerYN(i,val){YN_ANSWERS[i]=val;renderYN();}
 
-function updateProgress(){
+function updateProg(){
   const total=CURRENT_YN.length;
-  const done=Object.keys(YN_ANSWERS).filter(k=>k<total).length;
+  const done=Object.keys(YN_ANSWERS).filter(k=>parseInt(k)<total&&YN_ANSWERS[k]).length;
   const pct=total>0?Math.round(done/total*100):0;
   document.getElementById('prog-text').textContent=`${done} / ${total} 項目回答済み`;
   document.getElementById('prog-pct').textContent=pct+'%';
@@ -460,53 +731,85 @@ function updateProgress(){
 }
 
 function goStep3(){
-  // Noの項目をヒアリング一覧に
   HEARING_ITEMS=CURRENT_YN.filter((_,i)=>YN_ANSWERS[i]==='no');
-  renderHearing();
-  goStep(3);
+  renderHearing();goStep(3);
 }
 
 function renderHearing(){
   const el=document.getElementById('hearing-area');el.innerHTML='';
   const cnt=document.getElementById('hearing-count');
   const cc=document.getElementById('copy-card');
-  if(HEARING_ITEMS.length===0){
+
+  const langDrills=getLangDrills();
+
+  if(HEARING_ITEMS.length===0&&langDrills.length===0){
     el.innerHTML='<div class="no-items">🎉 確認が必要なヒアリング項目はありませんでした<br><span style="font-size:12px">全項目がYesのため、スキルシートの記載は概ね問題ないと判断されます</span></div>';
-    cnt.textContent='';cc.style.display='none';
-    return;
+    cnt.textContent='';cc.style.display='none';return;
   }
-  cnt.textContent=`— ${HEARING_ITEMS.length}項目を確認してください`;
+
+  const totalCount=HEARING_ITEMS.length;
+  cnt.textContent=`— ${totalCount}項目を確認してください${langDrills.length>0?' ＋ 言語・FW固有の深掘り質問あり':''}`;
   cc.style.display='block';
+
+  // 通常ヒアリング項目
   HEARING_ITEMS.forEach((item,i)=>{
     const div=document.createElement('div');div.className='hearing-item';
     div.innerHTML=`<div class="hearing-num">確認 ${i+1}｜${item.cat}</div>
-      <div class="hearing-q">「${item.hearing_q}」</div>
-      <div class="hearing-why">→ ${item.hearing_why}</div>`;
+      <div class="hearing-q">【メイン質問】「${item.hearing_q}」</div>
+      ${item.drill?`<div class="hearing-drill">【深掘り質問】${item.drill}</div>`:''}
+      <div class="hearing-why">→ なぜ聞くか：${item.hearing_why}</div>`;
     el.appendChild(div);
   });
-  // コピー用テキスト生成
-  const lines=[`【エンジニアヒアリング項目】`,`氏名：${document.getElementById('eng-name').value||'　　　　'}`,`日時：`,``];
+
+  // 言語・FW固有の深掘り
+  if(langDrills.length>0){
+    const sep=document.createElement('div');
+    sep.style.cssText='margin:16px 0 10px;padding:10px 14px;background:#fff8e1;border:1.5px solid #ffc107;border-radius:8px;font-size:12px;font-weight:700;color:#664d03';
+    sep.textContent='⚡ 言語・FW固有の深掘り質問（選択した言語・フレームワークに応じて自動生成）';
+    el.appendChild(sep);
+
+    langDrills.forEach(({title,qs})=>{
+      const block=document.createElement('div');block.className='lang-block';
+      block.innerHTML=`<div class="lang-block-title">${title}</div>`;
+      qs.forEach(q=>{
+        const qDiv=document.createElement('div');qDiv.className='lang-q';qDiv.textContent=q;
+        block.appendChild(qDiv);
+      });
+      el.appendChild(block);
+    });
+  }
+
+  // コピーテキスト生成
+  const lines=[`【エンジニアヒアリング項目】`,
+    `氏名：${document.getElementById('eng-name').value||'　　　　'}`,
+    `言語・FW：${[...SEL_LANG,...SEL_FW].join('・')||'未選択'}`,
+    `日時：　　　　　　`,``];
   HEARING_ITEMS.forEach((item,i)=>{
+    lines.push(`━━━━━━━━━━━━━━━━━━`);
     lines.push(`Q${i+1}.（${item.cat}）`);
+    lines.push(`【メイン質問】`);
     lines.push(`  ${item.hearing_q}`);
-    lines.push(``);
+    if(item.drill){lines.push(`【深掘り質問】`);lines.push(`  ${item.drill}`);}
+    lines.push(``);lines.push(`  回答メモ：`);lines.push(``);
   });
-  lines.push(`回答メモ：`);
+  if(langDrills.length>0){
+    lines.push(`━━━━━━━━━━━━━━━━━━`);
+    lines.push(`【言語・FW固有の深掘り質問】`);
+    langDrills.forEach(({title,qs})=>{
+      lines.push(``);lines.push(title);
+      qs.forEach((q,i)=>{ lines.push(`  ${i+1}. ${q}`);lines.push(`     回答メモ：`);});
+    });
+  }
   document.getElementById('copy-box').textContent=lines.join('\n');
 }
 
 function copyText(){
   const text=document.getElementById('copy-box').textContent;
-  navigator.clipboard.writeText(text).then(()=>{
-    const btn=document.getElementById('copy-btn');
-    const lbl=document.getElementById('copy-label');
+  const fallback=()=>{const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);};
+  (navigator.clipboard?navigator.clipboard.writeText(text).catch(fallback):Promise.resolve(fallback())).then(()=>{
+    const btn=document.getElementById('copy-btn');const lbl=document.getElementById('copy-label');
     btn.classList.add('copied');lbl.textContent='コピーしました！';
     setTimeout(()=>{btn.classList.remove('copied');lbl.textContent='ヒアリング項目をコピー';},2000);
-  }).catch(()=>{
-    // fallback
-    const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
-    const lbl=document.getElementById('copy-label');lbl.textContent='コピーしました！';
-    setTimeout(()=>lbl.textContent='ヒアリング項目をコピー',2000);
   });
 }
 
@@ -520,116 +823,69 @@ function renderResult(){
   HEARING_ITEMS.forEach((item,i)=>{
     const ans=RESULT_ANSWERS[i];
     const div=document.createElement('div');div.className='result-item';
-    div.innerHTML=`<div class="result-q"><strong>Q${i+1}.</strong>「${item.hearing_q}」</div>
+    div.innerHTML=`<div class="result-q"><strong>Q${i+1}.（${item.cat}）</strong><br>「${item.hearing_q}」</div>
     <div class="result-btns">
-      <button class="rbtn ok${ans==='ok'?' sel':''}" onclick="answerResult(${i},'ok')">✓ 問題なし</button>
-      <button class="rbtn partial${ans==='partial'?' sel':''}" onclick="answerResult(${i},'partial')">△ 一部確認</button>
-      <button class="rbtn ng${ans==='ng'?' sel':''}" onclick="answerResult(${i},'ng')">× 要確認・懸念あり</button>
+      <button class="rbtn ok${ans==='ok'?' sel':''}" onclick="answerResult(${i},'ok')">✓ 問題なし・説明できた</button>
+      <button class="rbtn partial${ans==='partial'?' sel':''}" onclick="answerResult(${i},'partial')">△ 一部は説明できたが浅い</button>
+      <button class="rbtn ng${ans==='ng'?' sel':''}" onclick="answerResult(${i},'ng')">× 答えられなかった・懸念あり</button>
     </div>`;
     el.appendChild(div);
   });
 }
 
-function answerResult(i,val){
-  RESULT_ANSWERS[i]=val;
-  renderResult();
-}
+function answerResult(i,val){RESULT_ANSWERS[i]=val;renderResult();}
 
-function goStep5(){
-  renderLevel();goStep(5);
-}
+function goStep5(){renderLevel();goStep(5);}
 
 function renderLevel(){
   const el=document.getElementById('level-area');el.innerHTML='';
   const exp=parseInt(document.getElementById('eng-exp').value)||0;
   const pos=document.getElementById('eng-pos').value;
-  const scope=document.getElementById('eng-scope').value;
-
-  // スコア計算
   const total=HEARING_ITEMS.length;
   const ok=Object.values(RESULT_ANSWERS).filter(v=>v==='ok').length;
   const partial=Object.values(RESULT_ANSWERS).filter(v=>v==='partial').length;
   const ng=Object.values(RESULT_ANSWERS).filter(v=>v==='ng').length;
-  // Yes率（スキルシート記載が充実しているか）
   const ynTotal=CURRENT_YN.length;
   const ynYes=Object.values(YN_ANSWERS).filter(v=>v==='yes').length;
   const ynRate=ynTotal>0?ynYes/ynTotal:0;
-  // 結果スコア
-  const resultScore=total>0?(ok + partial*0.5)/total:1;
-  // 総合スコア
-  const score=(ynRate*0.4 + resultScore*0.6);
-
-  // 経験年数補正
-  let levelBase;
-  if(score>=0.85) levelBase=5;
-  else if(score>=0.70) levelBase=4;
-  else if(score>=0.50) levelBase=3;
-  else if(score>=0.30) levelBase=2;
-  else levelBase=1;
-
-  // 年数・ポジション補正
-  let level=levelBase;
-  if(exp>=7 && level<3) level=Math.min(level+1,3);
-  if(exp<=2 && level>3) level=3;
-  if(pos.includes('PG') && level>3) level=3;
-  if(pos.includes('アーキテクト') && exp>=7) level=Math.min(level+1,5);
+  const resultScore=total>0?(ok+partial*0.5)/total:1;
+  const score=ynRate*0.4+resultScore*0.6;
+  let level=score>=0.85?5:score>=0.70?4:score>=0.50?3:score>=0.30?2:1;
+  if(exp>=7&&level<3)level=Math.min(level+1,3);
+  if(exp<=2&&level>3)level=3;
+  if(pos==='PG'&&level>3)level=3;
+  if(pos==='arch'&&exp>=7)level=Math.min(level+1,5);
 
   const LEVELS={
-    1:{name:'L1 実装補助',color:'level-L1',
-       desc:'設計書に従った実装・修正が中心。1人称での設計経験は限定的。指示のもとで業務を進める段階。',
-       ra:'指示のある環境・技術固定の案件が適切。設計経験がある上位SEのサポートが必要な案件に向いています。'},
-    2:{name:'L2 実装担当',color:'level-L2',
-       desc:'機能単位での実装を主担当できる。詳細設計書を読んで実装・テストまで対応可能。',
-       ra:'機能追加・改修案件、実装フェーズのアサインに適切。上流工程は経験不足のため注意が必要。'},
-    3:{name:'L3 設計〜実装',color:'level-L3',
-       desc:'詳細設計から実装・テストまで1人称で対応可能。業務理解を伴った設計経験あり。',
-       ra:'中規模の開発案件に適切。基本設計の補助も期待できる。リーダーの補佐役として活躍できます。'},
-    4:{name:'L4 基本設計〜リリース',color:'level-L4',
-       desc:'基本設計から本番リリースまで1人称で主導できる。顧客折衝・チームマネジメントの経験あり。',
-       ra:'上流から参加する案件・小〜中規模PJのPL候補として提案できます。'},
-    5:{name:'L5 全工程リード',color:'level-L5',
-       desc:'要件定義から運用まで全工程を主導できる。技術方針決定・組織横断の判断経験あり。',
-       ra:'大規模案件のアーキテクト・PM・テクニカルリードとして提案できます。'},
+    1:{name:'L1 補助・見習い段階',color:'level-L1',desc:'指示のもとで作業を遂行する段階。1人称での設計・判断経験は限定的。学習意欲と基礎力を重視して評価する必要があります。',ra:'指示が明確で技術スタックが固定されている案件が適切。経験豊富なエンジニアのサポートが受けられる環境を選んでください。'},
+    2:{name:'L2 実務経験者',color:'level-L2',desc:'機能単位での実装を主体的に担当できる段階。詳細設計書を読んで実装・テストまで対応可能。上位工程への関与は限定的。',ra:'機能追加・改修の実装フェーズのアサインに適切。設計経験者がチームにいる案件を選んでください。'},
+    3:{name:'L3 中堅エンジニア',color:'level-L3',desc:'詳細設計から実装・テストまで1人称で対応可能。業務理解を伴った設計経験あり。リーダーの補佐やチームの中核メンバーとして活躍できます。',ra:'中規模の開発案件に適切。基本設計の補助も期待できます。リーダーの補佐役として提案できます。'},
+    4:{name:'L4 上級エンジニア・リーダー候補',color:'level-L4',desc:'基本設計から本番リリースまで1人称で主導できる段階。顧客折衝・チームマネジメントの経験あり。技術的な意思決定を任せられます。',ra:'上流から参加する案件・小〜中規模PJのPL・リーダー候補として提案できます。'},
+    5:{name:'L5 エキスパート・アーキテクト級',color:'level-L5',desc:'要件定義から運用まで全工程を主導できる段階。技術方針の決定や組織横断の判断経験あり。プロジェクト全体を牽引できます。',ra:'大規模案件のアーキテクト・PM・テクニカルリードとして提案できます。高単価・上流案件に適しています。'},
   };
 
   const lv=LEVELS[level];
-
-  // レベルカード
   const lcard=document.createElement('div');lcard.className=`level-card ${lv.color}`;
   lcard.innerHTML=`<div class="level-label">${lv.name.split(' ')[0]}</div>
     <div class="level-name">${lv.name.split(' ').slice(1).join(' ')}</div>
     <div class="level-desc">${lv.desc}</div>`;
   el.appendChild(lcard);
 
-  // サマリー
+  const ngItems=HEARING_ITEMS.filter((_,i)=>RESULT_ANSWERS[i]==='ng');
   const summary=document.createElement('div');summary.className='summary-box';
-  summary.innerHTML=`<strong>RA向けコメント：</strong>${lv.ra}<br><br>
-    <strong>スコア詳細：</strong>スキルシート充実度 ${Math.round(ynRate*100)}%　／　ヒアリング結果 問題なし ${ok}件・一部確認 ${partial}件・要確認 ${ng}件`;
+  summary.innerHTML=`<strong>RA向けアサインコメント：</strong>${lv.ra}<br><br>
+    <strong>スコア詳細：</strong>スキルシート充実度 ${Math.round(ynRate*100)}%　／　ヒアリング結果 問題なし${ok}件・一部確認${partial}件・要確認${ng}件<br><br>
+    ${ngItems.length>0?`<strong>⚠ 特に注意が必要な項目：</strong><br>${ngItems.map(it=>`・${it.cat}：${it.hearing_q}`).join('<br>')}`:
+    '<strong>✓ 特に懸念される項目はありませんでした</strong>'}`;
   el.appendChild(summary);
 
-  // スキルシート反映テーブル
-  const tbl=document.createElement('table');tbl.className='skill-table';
-  // 確認項目ごとの結果と反映必要性
-  const rows=[
-    ['担当範囲・役割','YN回答と整合性','スキルシートの担当範囲が実際と異なる場合', ynRate<0.7||ng>0],
-    ['技術スタック','ヒアリング結果','使用技術の深さが記載と異なる場合', ng>1||partial>total*0.5],
-    ['工程・ポジション','YN回答と整合性','記載工程と実際の担当が一致しない場合', ynRate<0.6],
-    ['経験年数','整合性チェック','年数と担当内容に乖離がある場合', exp<=2&&level>=4||exp>=7&&level<=2],
-  ];
-  tbl.innerHTML=`<thead><tr><th>確認項目</th><th>判定根拠</th><th>スキルシート修正が必要な場合</th><th>修正必要性</th></tr></thead>`;
-  const tbody=document.createElement('tbody');
-  rows.forEach(([item,basis,cond,needUpdate])=>{
-    const tr=document.createElement('tr');
-    tr.innerHTML=`<td>${item}</td><td>${basis}</td><td>${cond}</td>
-      <td><span class="need-update ${needUpdate?'need-yes':'need-no'}">${needUpdate?'⚠ 要修正':'✓ 不要'}</span></td>`;
-    tbody.appendChild(tr);
-  });
-  tbl.appendChild(tbody);
-
-  const tblWrap=document.createElement('div');tblWrap.className='card';
-  tblWrap.innerHTML='<div class="card-title">スキルシート反映の必要性チェック</div>';
-  tblWrap.appendChild(tbl);
-  el.appendChild(tblWrap);
+  const needUpdate=(ynRate<0.7||ng>0);
+  const tbl=document.createElement('div');tbl.className='card';
+  tbl.innerHTML=`<div class="card-title">スキルシート反映の必要性</div>
+    <div style="padding:12px;background:${needUpdate?'#fff3cd':'#d1e7dd'};border-radius:8px;font-size:13px;font-weight:600;color:${needUpdate?'#664d03':'#0f5132'}">
+    ${needUpdate?'⚠ スキルシートの内容と実際の経験に差異がある可能性があります。再ヒアリングまたはスキルシートの修正を依頼することを推奨します。':'✓ スキルシートの記載内容と実際の経験は概ね一致しています。'}
+    </div>`;
+  el.appendChild(tbl);
 }
 
 function goStep(n){
@@ -646,9 +902,11 @@ function goStep(n){
 function clearAll(){
   if(!confirm('入力内容をすべてクリアして最初からやり直しますか？'))return;
   ['eng-name','eng-exp','eng-pos','eng-team','eng-scope'].forEach(id=>document.getElementById(id).value='');
-  SEL_SYS=[];SEL_TECH=[];YN_ANSWERS={};RESULT_ANSWERS={};CURRENT_YN=[];HEARING_ITEMS=[];
+  SEL_SYS=[];SEL_LANG=[];SEL_PYUSE=[];SEL_FW=[];
+  YN_ANSWERS={};RESULT_ANSWERS={};CURRENT_YN=[];HEARING_ITEMS=[];
   document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
   document.getElementById('header-name').textContent='';
+  document.getElementById('py-use-wrap').classList.remove('show');
   goStep(1);
 }
 
